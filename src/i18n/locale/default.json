@@ -274,6 +274,7 @@
   "bot-social-reviews-outdated-title": "Update the ASFBotSocial plugin",
   "bot-social-reviews-outdated-body": "The installed ASFBotSocial plugin does not include «My reviews». Install the latest release in your ASF plugins folder and restart ASF.",
   "bot-social-reviews-outdated-retry": "I updated it — check again",
+  "bot-social-reviews-edit-outdated-body": "This ASFBotSocial build still uses the old edit route (PUT). Install a release that announces reviews.own.edit.post (POST /OwnReviews/{appId}/Edit), then restart ASF. Listing and publishing keep working.",
   "bot-social-reviews-retry": "Retry",
   "bot-social-reviews-back": "Back to the list",
   "bot-social-reviews-recommend-yes": "Recommended",

@@ -1,4 +1,4 @@
-import { get, post, put } from '../../../plugins/http';
+import { get, post } from '../../../plugins/http';
 import { STEAM_APP_ID, STEAM_COMMUNITY_CONTEXT_ID } from '../constants/steam-inventory';
 
 const inventoryBase = botName => `bot/${encodeURIComponent(botName)}/Inventory`;
@@ -103,7 +103,8 @@ export function publishOwnReview(botName, {
 
 /** Edit the text and/or recommendation of this bot's review of one app. */
 export function editOwnReview(botName, appId, { recommended, text, confirmRatingReset }) {
-  return put(`${socialBase(botName)}/OwnReviews/${encodeURIComponent(appId)}`, {
+  // POST …/Edit (not PUT): official ASF binaries trim HttpPutAttribute and break IPC MapControllers.
+  return post(`${socialBase(botName)}/OwnReviews/${encodeURIComponent(appId)}/Edit`, {
     Recommended: recommended,
     Text: text,
     ConfirmRatingReset: Boolean(confirmRatingReset),

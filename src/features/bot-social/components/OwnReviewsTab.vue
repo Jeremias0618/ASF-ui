@@ -66,6 +66,15 @@
           </button>
         </p>
 
+        <p
+          v-if="caps.editNeedsPluginUpdate"
+          class="own-reviews__flash own-reviews__flash--warn"
+          role="status"
+        >
+          <FontAwesomeIcon icon="exclamation-triangle" aria-hidden="true"></FontAwesomeIcon>
+          <span>{{ $t('bot-social-reviews-edit-outdated-body') }}</span>
+        </p>
+
         <PublishedPanel
           v-if="panelMode === 'published'"
           :botName="botName"
@@ -143,7 +152,7 @@
         support: 'checking',
         supportError: '',
         /** What the installed plugin DLL can do: read always, publish / edit announced separately. */
-        caps: { read: false, publish: false, edit: false },
+        caps: { read: false, publish: false, edit: false, editNeedsPluginUpdate: false },
         refreshing: false,
         library: { status: 'idle', games: [], error: '' },
         /** Page, search and open review of each tab: kept here so they survive the detail and the editor. */

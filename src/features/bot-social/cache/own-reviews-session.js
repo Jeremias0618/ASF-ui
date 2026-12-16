@@ -19,7 +19,10 @@ import { loadStatus } from './bot-social-queries';
 
 export const OWN_REVIEWS_CAPABILITY = 'reviews.own.read';
 export const OWN_REVIEWS_PUBLISH_CAPABILITY = 'reviews.own.publish';
-export const OWN_REVIEWS_EDIT_CAPABILITY = 'reviews.own.edit';
+/** New contract: POST /OwnReviews/{appId}/Edit (official ASF trims HttpPut). */
+export const OWN_REVIEWS_EDIT_CAPABILITY = 'reviews.own.edit.post';
+/** Legacy PUT /OwnReviews/{appId} — present on older DLLs only. */
+export const OWN_REVIEWS_EDIT_LEGACY_CAPABILITY = 'reviews.own.edit';
 
 /** Fixed by Steam on /recommended/. */
 export const OWN_REVIEWS_PAGE_SIZE = 10;
@@ -497,9 +500,13 @@ export async function loadOwnReviewsCapabilities(botName, { force = false } = {}
   const payload = unwrap(result?.data ?? result, botName);
   const caps = pick(payload, 'Capabilities');
   const list = Array.isArray(caps) ? caps : [];
+  const editPost = list.includes(OWN_REVIEWS_EDIT_CAPABILITY);
+  const editLegacy = list.includes(OWN_REVIEWS_EDIT_LEGACY_CAPABILITY);
   return {
     read: list.includes(OWN_REVIEWS_CAPABILITY),
     publish: list.includes(OWN_REVIEWS_PUBLISH_CAPABILITY),
-    edit: list.includes(OWN_REVIEWS_EDIT_CAPABILITY),
+    edit: editPost,
+    /** True when the DLL only knows the old PUT edit route — UI should prompt for a plugin update. */
+    editNeedsPluginUpdate: editLegacy && !editPost,
   };
 }

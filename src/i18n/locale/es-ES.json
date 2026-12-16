@@ -274,6 +274,7 @@
   "bot-social-reviews-outdated-title": "Actualiza el plugin ASFBotSocial",
   "bot-social-reviews-outdated-body": "El plugin ASFBotSocial instalado no incluye «Mis reseñas». Instala la última versión en la carpeta de plugins de ASF y reinicia ASF.",
   "bot-social-reviews-outdated-retry": "Ya lo actualicé: comprobar de nuevo",
+  "bot-social-reviews-edit-outdated-body": "Esta versión de ASFBotSocial aún usa la ruta antigua de edición (PUT). Instala un release con reviews.own.edit.post (POST /OwnReviews/{appId}/Edit) y reinicia ASF. Listar y publicar siguen funcionando.",
   "bot-social-reviews-retry": "Reintentar",
   "bot-social-reviews-back": "Volver a la lista",
   "bot-social-reviews-recommend-yes": "Recomiendo",
