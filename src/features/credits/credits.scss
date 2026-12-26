@@ -311,7 +311,7 @@
   align-items: center;
   border: 1px solid var(--h2-border, var(--color-border));
   border-radius: 0.6rem;
-  color: var(--h2-brand, var(--color-theme));
+  color: var(--h2-ink, var(--color-text-dark));
   cursor: pointer;
   display: inline-flex;
   font-size: 0.84rem;
@@ -333,6 +333,13 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--h2-brand, var(--color-theme)) 32%, transparent);
     outline: none;
   }
+}
+
+.credits-resource__version {
+  color: var(--h2-muted-2, var(--color-text-secondary));
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: -0.15rem 0 0.45rem;
 }
 
 .credits-license {

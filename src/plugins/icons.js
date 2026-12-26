@@ -11,6 +11,7 @@ import {
   faSave, faCopy, faDownload, faBoxes, faHeart, faChartBar, faGripVertical, faDice,
   faGlobe, faStar, faCoins, faThumbsUp, faThumbsDown, faSmile, faAngleDoubleUp,
   faPaperPlane, faInbox, faExchangeAlt, faUserPlus, faLayerGroup, faCheck, faCompass, faSignInAlt, faExternalLinkAlt, faPenSquare, faAward,
+  faMemory, faServer, faPlug, faSyncAlt, faWifi, faArrowUp, faArrowDown,
 } from '@fortawesome/free-solid-svg-icons';
 
 import { FontAwesomeIcon, FontAwesomeLayers } from '@fortawesome/vue-fontawesome';
@@ -95,6 +96,13 @@ library.add(
   faCheck,
   faCompass,
   faSignInAlt,
+  faMemory,
+  faServer,
+  faPlug,
+  faSyncAlt,
+  faWifi,
+  faArrowUp,
+  faArrowDown,
 );
 
 export default {

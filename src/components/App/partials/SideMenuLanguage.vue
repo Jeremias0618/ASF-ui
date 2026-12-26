@@ -76,7 +76,7 @@
             class="side-menu__locale-option"
             :class="{
               'is-active': option.locale === currentLocale,
-              'is-highlighted': index === highlightIndex,
+              'is-highlighted': index === highlightIndex
             }"
             role="option"
             :aria-selected="option.locale === currentLocale ? 'true' : 'false'"

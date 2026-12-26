@@ -20,11 +20,11 @@
         >
           <FriendsCard
             :friend="friend"
-            :avatar-broken="Boolean(brokenAvatars[friend.steamId])"
-            :show-accept="panelMode === 'received'"
+            :avatarBroken="Boolean(brokenAvatars[friend.steamId])"
+            :showAccept="panelMode === 'received'"
             :disabled="mutating"
-            :danger-aria="dangerAria(friend)"
-            :danger-title="dangerTitle"
+            :dangerAria="dangerAria(friend)"
+            :dangerTitle="dangerTitle"
             @profile-click="$emit('profile-click', friend, $event)"
             @avatar-error="$emit('avatar-error', friend.steamId)"
             @accept="$emit('accept', friend)"

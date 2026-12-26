@@ -144,7 +144,7 @@
         const q = this.query.trim().toLowerCase();
         if (!q) return this.commands;
 
-        return this.commands.filter((entry) => {
+        return this.commands.filter(entry => {
           const haystack = [
             entry.command,
             entry.description,
@@ -182,7 +182,7 @@
       },
       scrollToGroup(groupId) {
         const scroll = () => {
-          const body = this.$refs.body;
+          const { body } = this.$refs;
           const target = body && body.querySelector(`#${this.groupAnchorId(groupId)}`);
           if (!body || !target) return;
 

@@ -1,9 +1,17 @@
 <template>
   <section class="home2-panel home2-panel--access" :aria-label="$t('home-quick-access')">
-    <div class="home2-panel__head">
-      <h2 class="home2-panel__title">{{ $t('home-quick-access') }}</h2>
-      <p class="home2-panel__sub">{{ $t('home-quick-access-lead') }}</p>
-    </div>
+    <header class="home2-panel__head home2-panel__head--stack">
+      <div class="home2-panel__title-group">
+        <span class="home2-panel__badge-icon" aria-hidden="true">
+          <FontAwesomeIcon icon="compass" fixedWidth></FontAwesomeIcon>
+        </span>
+        <div>
+          <h2 class="home2-panel__title">{{ $t('home-quick-access') }}</h2>
+          <p class="home2-panel__sub">{{ $t('home-quick-access-lead') }}</p>
+        </div>
+      </div>
+    </header>
+
     <div class="home2-access-grid">
       <HomeAccessCard
         v-for="item in items"
@@ -12,7 +20,6 @@
         :icon="item.icon"
         :title="$t(item.titleKey)"
         :hint="$t(item.hintKey)"
-        :featured="Boolean(item.featured)"
       ></HomeAccessCard>
     </div>
   </section>
@@ -21,14 +28,13 @@
 <script>
   import HomeAccessCard from './AccessCard.vue';
 
-  /** Secondary destinations — primary CTAs (bots / multi-action / commands / log) live in the hero. */
+  /** Secondary administration tools — primary operational actions live in the dashboard header. */
   const ACCESS_ITEMS = [
     {
       route: 'mass-editor',
       icon: 'paste',
       titleKey: 'mass-editor',
       hintKey: 'home-hint-mass-editor',
-      featured: true,
     },
     {
       route: 'plugins',
@@ -80,29 +86,33 @@
 </script>
 
 <style lang="scss">
-  .home2-panel--access {
-    .home2-panel__head {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.25rem;
-      margin-bottom: 1rem;
-    }
-  }
-
   .home2-panel__sub {
-    color: var(--h2-muted-2);
-    font-size: 0.85rem;
-    line-height: 1.45;
-    margin: 0;
+    color: var(--h2-muted);
+    font-size: var(--dash-secondary, 13px);
+    line-height: 1.4;
+    margin: 2px 0 0;
   }
 
   .home2-access-grid {
     display: grid;
-    gap: 0.65rem;
+    gap: 10px;
     grid-template-columns: 1fr;
 
     @media screen and (min-width: 560px) {
-      grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+    }
+  }
+
+  @container dashboard (min-width: 1850px) {
+    .home2-access-grid {
+      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    }
+  }
+
+  @container dashboard (min-width: 2150px) {
+    .home2-access-grid {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
     }
   }
 </style>

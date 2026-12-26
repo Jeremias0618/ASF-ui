@@ -153,6 +153,7 @@ export default [
       modal: true,
       arrows: true,
       closeRoute: routes.bots,
+      modalSize: 'wide',
     },
   },
   {
@@ -354,16 +355,7 @@ export default [
   {
     path: '/bot/:bot/idle',
     name: routes.botIdle,
-    components: {
-      default: () => import('../views/Bots.vue'),
-      modal: () => import('../views/modals/Bot.vue'),
-    },
-    meta: {
-      modal: true,
-      arrows: true,
-      closeRoute: routes.bots,
-    },
-    beforeEnter: requireBotSocialPlugin,
+    redirect: to => ({ name: routes.bot, params: { bot: to.params.bot } }),
   },
   {
     path: '/bot/:bot/social',

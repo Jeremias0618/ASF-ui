@@ -48,7 +48,7 @@
   import { set } from '../utils/storage';
 
   export default {
-    name: 'Welcome',
+    name: 'WelcomeView',
     metaInfo() {
       return {
         title: this.$t('welcome'),

@@ -16,7 +16,7 @@
   import AsfPlugins from '../components/ASF/Plugins.vue';
 
   export default {
-    name: 'Plugins',
+    name: 'PluginsView',
     metaInfo() {
       return {
         title: this.$t('plugins'),

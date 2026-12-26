@@ -223,7 +223,7 @@
         window.removeEventListener('scroll', this.positionHelp, true);
       },
       onHelpOutside(event) {
-        const helpBtn = this.$refs.helpBtn;
+        const { helpBtn } = this.$refs;
         const panel = this.$refs.helpPanel;
         if ((helpBtn && helpBtn.contains(event.target)) || (panel && panel.contains(event.target))) return;
         this.showFormatHelp = false;

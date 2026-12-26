@@ -3,7 +3,7 @@
     icon="power-off"
     :title="$t('configuration-section-instance')"
     :lead="$t('configuration-section-instance-lead')"
-    title-id="config-instance-title"
+    titleId="config-instance-title"
   >
     <dl v-if="version" class="config-meta config-meta--inline">
       <div class="config-meta__row">

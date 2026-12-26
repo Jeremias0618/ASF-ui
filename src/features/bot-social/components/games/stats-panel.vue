@@ -2,198 +2,198 @@
   <section class="games-stats" :aria-label="$t('bot-social-games-view-stats')">
     <AchievementDetail
       v-if="selectedGame"
-      :bot-name="botName"
-      :app-id="selectedGame.appId"
-      :seed-name="selectedGame.name"
-      :seed-header="selectedGame.headerImage"
+      :botName="botName"
+      :appId="selectedGame.appId"
+      :seedName="selectedGame.name"
+      :seedHeader="selectedGame.headerImage"
       @back="selectedGame = null"
       @plugin-missing="$emit('plugin-missing')"
       @changed="onAchievementsChanged"
     ></AchievementDetail>
 
     <template v-else>
-    <div v-if="loading && !games.length" class="bot-social__state">
-      <FontAwesomeIcon icon="spinner" spin></FontAwesomeIcon>
-      <span>{{ $t('bot-social-loading') }}</span>
-    </div>
-    <div v-else-if="error && !games.length" class="bot-social__state bot-social__state--error">{{ error }}</div>
-    <template v-else>
-      <p v-if="error" class="bot-social__inline-error">{{ error }}</p>
-
-      <div class="games-stats__summary">
-        <div class="games-stats__stat">
-          <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-total-time') }}</span>
-          <span class="games-stats__stat-value">{{ formatHours(summary.totalPlaytimeHours) }}</span>
-        </div>
-        <div class="games-stats__stat">
-          <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-collection') }}</span>
-          <span class="games-stats__stat-value">{{ summary.inCollection }}</span>
-        </div>
-        <div class="games-stats__stat">
-          <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-played') }}</span>
-          <span class="games-stats__stat-value">{{ summary.played }}</span>
-        </div>
-        <div class="games-stats__stat">
-          <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-never') }}</span>
-          <span class="games-stats__stat-value">{{ summary.neverPlayed }}</span>
-        </div>
+      <div v-if="loading && !games.length" class="bot-social__state">
+        <FontAwesomeIcon icon="spinner" spin></FontAwesomeIcon>
+        <span>{{ $t('bot-social-loading') }}</span>
       </div>
+      <div v-else-if="error && !games.length" class="bot-social__state bot-social__state--error">{{ error }}</div>
+      <template v-else>
+        <p v-if="error" class="bot-social__inline-error">{{ error }}</p>
 
-      <div class="bot-social-games__chrome">
-      <div class="games-stats__toolbar">
-        <label class="games-stats__searchbox">
-          <FontAwesomeIcon class="games-stats__search-icon" icon="search" aria-hidden="true"></FontAwesomeIcon>
-          <input
-            v-model.trim="query"
-            class="games-stats__search-input"
-            type="search"
-            :placeholder="$t('bot-social-games-stats-search')"
-            :aria-label="$t('bot-social-games-stats-search')"
-          >
-        </label>
-        <div class="games-stats__sorts" role="group" :aria-label="$t('bot-social-games-stats-sort')">
-          <button
-            type="button"
-            class="games-stats__sort"
-            :class="{ 'is-active': sortBy === 'playtime' }"
-            @click="sortBy = 'playtime'"
-          >
-            {{ $t('bot-social-games-stats-sort-playtime') }}
-          </button>
-          <button
-            type="button"
-            class="games-stats__sort"
-            :class="{ 'is-active': sortBy === 'name' }"
-            @click="sortBy = 'name'"
-          >
-            {{ $t('bot-social-games-stats-sort-name') }}
-          </button>
-          <button
-            type="button"
-            class="games-stats__sort"
-            :class="{ 'is-active': sortBy === 'achievements' }"
-            @click="sortBy = 'achievements'"
-          >
-            {{ $t('bot-social-games-stats-sort-achievements') }}
-          </button>
+        <div class="games-stats__summary">
+          <div class="games-stats__stat">
+            <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-total-time') }}</span>
+            <span class="games-stats__stat-value">{{ formatHours(summary.totalPlaytimeHours) }}</span>
+          </div>
+          <div class="games-stats__stat">
+            <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-collection') }}</span>
+            <span class="games-stats__stat-value">{{ summary.inCollection }}</span>
+          </div>
+          <div class="games-stats__stat">
+            <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-played') }}</span>
+            <span class="games-stats__stat-value">{{ summary.played }}</span>
+          </div>
+          <div class="games-stats__stat">
+            <span class="games-stats__stat-label">{{ $t('bot-social-games-stats-never') }}</span>
+            <span class="games-stats__stat-value">{{ summary.neverPlayed }}</span>
+          </div>
         </div>
-      </div>
 
-      <div class="games-stats__filters" role="group" :aria-label="$t('bot-social-games-filters')">
-        <button
-          type="button"
-          class="games-stats__filter"
-          :class="{ 'is-active': ownershipFilter === 'all' }"
-          @click="ownershipFilter = 'all'"
-        >
-          {{ $t('bot-social-games-filter-ownership-all') }}
-        </button>
-        <button
-          type="button"
-          class="games-stats__filter"
-          :class="{ 'is-active': ownershipFilter === 'owned' }"
-          @click="ownershipFilter = 'owned'"
-        >
-          {{ $t('bot-social-games-filter-ownership-owned') }}
-        </button>
-        <button
-          type="button"
-          class="games-stats__filter"
-          :class="{ 'is-active': ownershipFilter === 'shared' }"
-          @click="ownershipFilter = 'shared'"
-        >
-          {{ $t('bot-social-games-filter-ownership-shared') }}
-        </button>
-        <button
-          type="button"
-          class="games-stats__filter"
-          :class="{ 'is-active': achievementsFilter === 'yes' }"
-          @click="achievementsFilter = achievementsFilter === 'yes' ? 'all' : 'yes'"
-        >
-          {{ $t('bot-social-games-filter-achievements-yes') }}
-        </button>
-        <button
-          type="button"
-          class="games-stats__filter"
-          :class="{ 'is-active': cardsFilter === 'yes' }"
-          @click="setCardsFilter('yes')"
-        >
-          {{ $t('bot-social-games-filter-cards-yes') }}
-        </button>
-        <button
-          type="button"
-          class="games-stats__filter"
-          :class="{ 'is-active': cardsFilter === 'no' }"
-          @click="setCardsFilter('no')"
-        >
-          {{ $t('bot-social-games-filter-cards-no') }}
-        </button>
-      </div>
-      </div>
-
-      <div v-if="!filteredGames.length" class="bot-social__state">{{ $t('bot-social-games-empty') }}</div>
-      <ul v-else class="games-stats__list" :class="{ 'is-refreshing': loading }">
-        <li
-          v-for="game in visibleGames"
-          :key="game.appId"
-          class="games-stats__row"
-          :class="{ 'games-stats__row--clickable': hasAchievements(game) }"
-          :role="hasAchievements(game) ? 'button' : undefined"
-          :tabindex="hasAchievements(game) ? 0 : undefined"
-          :aria-disabled="hasAchievements(game) ? undefined : 'true'"
-          @click="openGame(game)"
-          @keydown.enter.prevent="openGame(game)"
-          @keydown.space.prevent="openGame(game)"
-        >
-          <CoverImage
-            class="games-stats__cover"
-            :appId="game.appId"
-            :name="game.name"
-            :botName="botName"
-            variant="banner"
-          ></CoverImage>
-          <div class="games-stats__body">
-            <p class="games-stats__name" :title="game.name">
-              {{ game.name }}
-              <span
-                v-if="game.isShared && !game.isOwned"
-                class="games-stats__shared-badge"
-              >{{ $t('bot-social-games-badge-shared') }}</span>
-            </p>
-            <div class="games-stats__metrics">
-              <div class="games-stats__metric">
-                <span class="games-stats__metric-label">{{ $t('bot-social-games-stats-playtime') }}</span>
-                <span class="games-stats__metric-value">{{ formatPlaytime(game.playtimeMinutes) }}</span>
-              </div>
-              <div class="games-stats__metric">
-                <span class="games-stats__metric-label">{{ $t('bot-social-games-stats-last-session') }}</span>
-                <span class="games-stats__metric-value">{{ formatLastPlayed(game.lastPlayedUnix) }}</span>
-              </div>
-              <div class="games-stats__metric">
-                <span class="games-stats__metric-label">{{ $t('bot-social-games-stats-achievements') }}</span>
-                <span class="games-stats__metric-value">{{ formatAchievements(game) }}</span>
-                <span
-                  v-if="achievementRatio(game) != null"
-                  class="games-stats__ach-bar"
-                  aria-hidden="true"
-                >
-                  <span class="games-stats__ach-fill" :style="{ width: `${achievementRatio(game) * 100}%` }"></span>
-                </span>
-              </div>
+        <div class="bot-social-games__chrome">
+          <div class="games-stats__toolbar">
+            <label class="games-stats__searchbox">
+              <FontAwesomeIcon class="games-stats__search-icon" icon="search" aria-hidden="true"></FontAwesomeIcon>
+              <input
+                v-model.trim="query"
+                class="games-stats__search-input"
+                type="search"
+                :placeholder="$t('bot-social-games-stats-search')"
+                :aria-label="$t('bot-social-games-stats-search')"
+              >
+            </label>
+            <div class="games-stats__sorts" role="group" :aria-label="$t('bot-social-games-stats-sort')">
+              <button
+                type="button"
+                class="games-stats__sort"
+                :class="{ 'is-active': sortBy === 'playtime' }"
+                @click="sortBy = 'playtime'"
+              >
+                {{ $t('bot-social-games-stats-sort-playtime') }}
+              </button>
+              <button
+                type="button"
+                class="games-stats__sort"
+                :class="{ 'is-active': sortBy === 'name' }"
+                @click="sortBy = 'name'"
+              >
+                {{ $t('bot-social-games-stats-sort-name') }}
+              </button>
+              <button
+                type="button"
+                class="games-stats__sort"
+                :class="{ 'is-active': sortBy === 'achievements' }"
+                @click="sortBy = 'achievements'"
+              >
+                {{ $t('bot-social-games-stats-sort-achievements') }}
+              </button>
             </div>
           </div>
-        </li>
-      </ul>
-      <div v-if="canShowMore" class="bot-social-games__more">
-        <button type="button" class="bot-social-games__more-btn" @click="showMoreGames">
-          {{ $t('bot-social-games-show-more', {
-            n: Math.min(PAGE_SIZE, filteredGames.length - visibleGames.length),
-            shown: visibleGames.length,
-            total: filteredGames.length,
-          }) }}
-        </button>
-      </div>
-    </template>
+
+          <div class="games-stats__filters" role="group" :aria-label="$t('bot-social-games-filters')">
+            <button
+              type="button"
+              class="games-stats__filter"
+              :class="{ 'is-active': ownershipFilter === 'all' }"
+              @click="ownershipFilter = 'all'"
+            >
+              {{ $t('bot-social-games-filter-ownership-all') }}
+            </button>
+            <button
+              type="button"
+              class="games-stats__filter"
+              :class="{ 'is-active': ownershipFilter === 'owned' }"
+              @click="ownershipFilter = 'owned'"
+            >
+              {{ $t('bot-social-games-filter-ownership-owned') }}
+            </button>
+            <button
+              type="button"
+              class="games-stats__filter"
+              :class="{ 'is-active': ownershipFilter === 'shared' }"
+              @click="ownershipFilter = 'shared'"
+            >
+              {{ $t('bot-social-games-filter-ownership-shared') }}
+            </button>
+            <button
+              type="button"
+              class="games-stats__filter"
+              :class="{ 'is-active': achievementsFilter === 'yes' }"
+              @click="achievementsFilter = achievementsFilter === 'yes' ? 'all' : 'yes'"
+            >
+              {{ $t('bot-social-games-filter-achievements-yes') }}
+            </button>
+            <button
+              type="button"
+              class="games-stats__filter"
+              :class="{ 'is-active': cardsFilter === 'yes' }"
+              @click="setCardsFilter('yes')"
+            >
+              {{ $t('bot-social-games-filter-cards-yes') }}
+            </button>
+            <button
+              type="button"
+              class="games-stats__filter"
+              :class="{ 'is-active': cardsFilter === 'no' }"
+              @click="setCardsFilter('no')"
+            >
+              {{ $t('bot-social-games-filter-cards-no') }}
+            </button>
+          </div>
+        </div>
+
+        <div v-if="!filteredGames.length" class="bot-social__state">{{ $t('bot-social-games-empty') }}</div>
+        <ul v-else class="games-stats__list" :class="{ 'is-refreshing': loading }">
+          <li
+            v-for="game in visibleGames"
+            :key="game.appId"
+            class="games-stats__row"
+            :class="{ 'games-stats__row--clickable': hasAchievements(game) }"
+            :role="hasAchievements(game) ? 'button' : undefined"
+            :tabindex="hasAchievements(game) ? 0 : undefined"
+            :aria-disabled="hasAchievements(game) ? undefined : 'true'"
+            @click="openGame(game)"
+            @keydown.enter.prevent="openGame(game)"
+            @keydown.space.prevent="openGame(game)"
+          >
+            <CoverImage
+              class="games-stats__cover"
+              :appId="game.appId"
+              :name="game.name"
+              :botName="botName"
+              variant="banner"
+            ></CoverImage>
+            <div class="games-stats__body">
+              <p class="games-stats__name" :title="game.name">
+                {{ game.name }}
+                <span
+                  v-if="game.isShared && !game.isOwned"
+                  class="games-stats__shared-badge"
+                >{{ $t('bot-social-games-badge-shared') }}</span>
+              </p>
+              <div class="games-stats__metrics">
+                <div class="games-stats__metric">
+                  <span class="games-stats__metric-label">{{ $t('bot-social-games-stats-playtime') }}</span>
+                  <span class="games-stats__metric-value">{{ formatPlaytime(game.playtimeMinutes) }}</span>
+                </div>
+                <div class="games-stats__metric">
+                  <span class="games-stats__metric-label">{{ $t('bot-social-games-stats-last-session') }}</span>
+                  <span class="games-stats__metric-value">{{ formatLastPlayed(game.lastPlayedUnix) }}</span>
+                </div>
+                <div class="games-stats__metric">
+                  <span class="games-stats__metric-label">{{ $t('bot-social-games-stats-achievements') }}</span>
+                  <span class="games-stats__metric-value">{{ formatAchievements(game) }}</span>
+                  <span
+                    v-if="achievementRatio(game) != null"
+                    class="games-stats__ach-bar"
+                    aria-hidden="true"
+                  >
+                    <span class="games-stats__ach-fill" :style="{ width: `${achievementRatio(game) * 100}%` }"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div v-if="canShowMore" class="bot-social-games__more">
+          <button type="button" class="bot-social-games__more-btn" @click="showMoreGames">
+            {{ $t('bot-social-games-show-more', {
+              n: Math.min(PAGE_SIZE, filteredGames.length - visibleGames.length),
+              shown: visibleGames.length,
+              total: filteredGames.length
+            }) }}
+          </button>
+        </div>
+      </template>
     </template>
   </section>
 </template>

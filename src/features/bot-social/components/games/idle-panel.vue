@@ -281,8 +281,8 @@
 
   export default {
     name: 'BotSocialGamesIdlePanel',
-    mixins: [createSubmitCooldownMixin(BOOSTER_COOLDOWN_MS)],
     components: { CoverImage },
+    mixins: [createSubmitCooldownMixin(BOOSTER_COOLDOWN_MS)],
     props: {
       botName: { type: String, required: true },
       games: { type: Array, default: () => [] },
@@ -410,7 +410,7 @@
           const result = await loadGameStats(this.botName, { force: false });
           const games = result?.data?.games || [];
           const map = {};
-          games.forEach((game) => {
+          games.forEach(game => {
             const id = Number(game?.appId);
             if (!Number.isInteger(id) || id <= 0) return;
             map[id] = game;

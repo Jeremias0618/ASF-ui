@@ -3,12 +3,12 @@
     <BulkJobBanner
       v-if="jobBlocked && blockedJob"
       :job="blockedJob"
-      :show-resume="false"
+      :showResume="false"
     ></BulkJobBanner>
 
     <div class="bulk-actions-setup-panel__body">
       <div class="bulk-actions-choice bulk-actions-discovery-queues">
-        <p class="bulk-actions-field__label" id="bulk-discovery-queues-label">
+        <p id="bulk-discovery-queues-label" class="bulk-actions-field__label">
           {{ $t('bulk-action-discovery-queues-label') }}
         </p>
         <div
@@ -71,8 +71,8 @@
       :total="runner.total"
       :label="runner.label"
       :results="runner.results"
-      :summary-target="summaryTarget"
-      :bots-total="botNames.length"
+      :summaryTarget="summaryTarget"
+      :botsTotal="botNames.length"
       :paced="true"
       @cancel="onBulkProgressCancel"
       @close="onBulkProgressClose"

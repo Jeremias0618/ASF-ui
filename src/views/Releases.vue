@@ -16,7 +16,7 @@
   import AsfReleases from '../components/ASF/Releases.vue';
 
   export default {
-    name: 'Releases',
+    name: 'ReleasesView',
     metaInfo() {
       return {
         title: this.$t('releases'),

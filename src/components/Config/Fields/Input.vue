@@ -5,6 +5,7 @@
   import { resolveConfigHelp, translateConfigEnum, translateConfigParam } from '../../../utils/config-i18n';
 
   export default {
+    name: 'ConfigFieldInput',
     components: { InputLabel, InputDescription },
     props: {
       schema: {

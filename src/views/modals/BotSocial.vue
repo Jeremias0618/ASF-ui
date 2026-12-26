@@ -6,7 +6,7 @@
       'bot-social--inventory': feature === 'inventory',
       'bot-social--games': feature === 'games',
       'bot-social--wishlist': feature === 'wishlist',
-      'bot-social--reviews': feature === 'reviews',
+      'bot-social--reviews': feature === 'reviews'
     }"
   >
     <header class="bot-social__header">
@@ -21,42 +21,42 @@
         'bot-social__body--inventory': feature === 'inventory',
         'bot-social__body--games': feature === 'games',
         'bot-social__body--wishlist': feature === 'wishlist',
-        'bot-social__body--reviews': feature === 'reviews',
+        'bot-social__body--reviews': feature === 'reviews'
       }"
     >
       <InventoryTab
         v-if="feature === 'inventory'"
-        :bot-name="bot.name"
+        :botName="bot.name"
         @plugin-missing="pluginMissing = true"
       ></InventoryTab>
       <FriendsTab
         v-else-if="feature === 'friends'"
-        :bot-name="bot.name"
-        :plugin-missing="pluginMissing"
+        :botName="bot.name"
+        :pluginMissing="pluginMissing"
         @plugin-missing="pluginMissing = true"
       ></FriendsTab>
       <CommunityTab
         v-else-if="feature === 'community'"
-        :bot-name="bot.name"
-        :plugin-missing="pluginMissing"
+        :botName="bot.name"
+        :pluginMissing="pluginMissing"
         @plugin-missing="pluginMissing = true"
       ></CommunityTab>
       <OwnReviewsTab
         v-else-if="feature === 'reviews'"
-        :bot-name="bot.name"
-        :plugin-missing="pluginMissing"
+        :botName="bot.name"
+        :pluginMissing="pluginMissing"
         @plugin-missing="pluginMissing = true"
       ></OwnReviewsTab>
       <GamesTab
         v-else-if="feature === 'games'"
-        :bot-name="bot.name"
-        :plugin-missing="pluginMissing"
+        :botName="bot.name"
+        :pluginMissing="pluginMissing"
         @plugin-missing="pluginMissing = true"
       ></GamesTab>
       <WishlistTab
         v-else-if="feature === 'wishlist'"
-        :bot-name="bot.name"
-        :plugin-missing="pluginMissing"
+        :botName="bot.name"
+        :pluginMissing="pluginMissing"
         @plugin-missing="pluginMissing = true"
       ></WishlistTab>
     </div>
@@ -101,13 +101,13 @@
       },
     },
     watch: {
-      feature: {
+      'feature': {
         immediate: true,
         handler() {
           if (this.bot && this.feature !== 'inventory') this.probePlugin();
         },
       },
-      'bot.name'(name) {
+      'bot.name': function onBotNameChange(name) {
         if (!name) {
           this.$router.replace({ name: 'bots' });
           return;

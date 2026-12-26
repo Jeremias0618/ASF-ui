@@ -121,7 +121,7 @@
         orderBotsNumeric: 'settings/orderBotsNumeric',
       }),
       sortedBots() {
-        const bots = this.bots.sort(this.sortDefault());
+        const bots = [...this.bots].sort(this.sortDefault());
         if (this.orderDisabledBotsLast) return bots.sort(this.sortByStatus());
         return bots;
       },
@@ -134,23 +134,25 @@
         if (!firstBot) {
           this.noBotsFound = true;
           this.loading = false;
-        } else if (this.loading) {
+        } else if (this.loading || this.noBotsFound) {
           await this.loadBotConfig();
         }
       },
+    },
+    async mounted() {
+      if (this.bots.length && this.loading) await this.loadBotConfig();
     },
     methods: {
       sortDefault() {
         if (!this.orderBotsNumeric) return undefined;
 
-        return function(a, b) {
+        return function compareBotNames(a, b) {
           return a.name - b.name;
         };
       },
       sortByStatus() {
         // Order: farming -> online -> offline -> disabled
-        // eslint-disable-next-line func-names
-        return function(a, b) {
+        return function compareBotStatus(a, b) {
           if (a.status === b.status) return 0;
 
           if (a.status === BotStatus.DISABLED) return 1;
@@ -166,16 +168,25 @@
       },
       async loadBotConfig() {
         const firstBot = this.bots[Object.keys(this.bots)[0]];
+        if (!firstBot) return;
 
-        const [
-          { [firstBot.name]: { BotConfig: model } },
-          { body: fields },
-          descriptions,
-        ] = await Promise.all([
-          this.$http.get(`bot/${firstBot.name}`),
-          fetchConfigSchema('ArchiSteamFarm.Steam.Storage.BotConfig'),
-          loadParameterDescriptions(this.version, this.$i18n.locale),
-        ]);
+        let model;
+        let fields;
+        let descriptions;
+        try {
+          ([
+            { [firstBot.name]: { BotConfig: model } },
+            { body: fields },
+            descriptions,
+          ] = await Promise.all([
+            this.$http.get(`bot/${firstBot.name}`),
+            fetchConfigSchema('ArchiSteamFarm.Steam.Storage.BotConfig'),
+            loadParameterDescriptions(this.version, this.$i18n.locale),
+          ]));
+        } catch (err) {
+          this.loading = false;
+          throw err;
+        }
 
         Object.keys(model).forEach(key => {
           if (key.startsWith('s_')) delete model[key.substr(2)];

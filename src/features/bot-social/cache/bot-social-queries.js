@@ -65,9 +65,9 @@ export function loadFriends(botName, { force = false } = {}) {
       const mapList = list => (list || []).map(raw => {
         // Prefer string SteamId — JSON numbers truncate SteamID64 past Number.MAX_SAFE_INTEGER.
         const steamIdRaw = raw.SteamId ?? raw.steamId;
-        const steamId = typeof steamIdRaw === 'string'
-          ? steamIdRaw.trim()
-          : (steamIdRaw != null ? String(steamIdRaw) : '');
+        let steamId = '';
+        if (typeof steamIdRaw === 'string') steamId = steamIdRaw.trim();
+        else if (steamIdRaw != null) steamId = String(steamIdRaw);
         const avatarHash = raw.AvatarHash ?? raw.avatarHash;
         const name = String(raw.Name ?? raw.name ?? '').trim();
         return {

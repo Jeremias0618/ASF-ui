@@ -28,7 +28,7 @@
 
         <div class="games-discovery__actions">
           <div class="games-discovery__queues">
-            <p class="games-discovery__queues-label" id="discovery-queues-label">
+            <p id="discovery-queues-label" class="games-discovery__queues-label">
               {{ $t('bot-social-games-discovery-queues-label') }}
             </p>
             <div

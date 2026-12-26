@@ -118,22 +118,4 @@ export function createBulkRunner() {
   return state;
 }
 
-/**
- * Split selected inventory items into transfer batches by source bot.
- * @param {{ botName: string, id?: string, assetId?: string }[]} items
- * @returns {{ sourceBotName: string, assetIds: string[] }[]}
- */
-export function groupInventoryTransferBatches(items) {
-  const map = new Map();
-  (items || []).forEach(item => {
-    const bot = String(item.botName || '').trim();
-    const assetId = String(item.id || item.assetId || '').trim();
-    if (!bot || !assetId) return;
-    if (!map.has(bot)) map.set(bot, []);
-    map.get(bot).push(assetId);
-  });
-  return Array.from(map.entries()).map(([sourceBotName, assetIds]) => ({
-    sourceBotName,
-    assetIds,
-  }));
-}
+export { groupInventoryTransferBatches } from '../utils/inventory-transfer-snapshot';

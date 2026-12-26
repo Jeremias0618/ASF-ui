@@ -3,7 +3,7 @@
     <BulkJobBanner
       v-if="jobBlocked && blockedJob"
       :job="blockedJob"
-      :show-resume="false"
+      :showResume="false"
     ></BulkJobBanner>
 
     <div class="bulk-actions-setup-panel__body">
@@ -84,8 +84,8 @@
       :total="runner.total"
       :label="runner.label"
       :results="runner.results"
-      :summary-target="target.trim()"
-      :bots-total="botNames.length"
+      :summaryTarget="target.trim()"
+      :botsTotal="botNames.length"
       :paced="true"
       @cancel="onBulkProgressCancel"
       @close="onBulkProgressClose"

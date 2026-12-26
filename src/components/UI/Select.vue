@@ -7,7 +7,7 @@
       'is-disabled': disabled,
       'is-placeholder': !hasValue && !open,
       'is-searchable': searchable,
-      'is-compact': compact,
+      'is-compact': compact
     }"
   >
     <div
@@ -90,7 +90,7 @@
           class="asf-select__option"
           :class="{
             'is-selected': isSelected(option),
-            'is-active': index === activeIndex,
+            'is-active': index === activeIndex
           }"
           role="option"
           :aria-selected="isSelected(option) ? 'true' : 'false'"
@@ -415,7 +415,7 @@
         }
       },
       scrollActiveIntoView() {
-        const menu = this.$refs.menu;
+        const { menu } = this.$refs;
         if (!menu || this.activeIndex < 0) return;
         const option = menu.querySelector(`#${this.optionId(this.activeIndex)}`);
         if (option && option.scrollIntoView) {

@@ -15,12 +15,13 @@ export function steamid() {
   };
 }
 
-function limitedNumber(min = 0, max) {
+function limitedNumber(min, max) {
+  const lower = min === undefined ? 0 : min;
   return function validate(value) {
     const errors = [];
 
     if (!isNumber(value)) errors.push('not a number');
-    if (value < min) errors.push(`lesser than allowed (${min})`);
+    if (value < lower) errors.push(`lesser than allowed (${lower})`);
     if (value > max) errors.push(`greater than allowed (${max})`);
 
     return errors;

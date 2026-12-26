@@ -49,7 +49,7 @@
   import delay from '../../utils/delay';
 
   export default {
-    name: 'Bot2fa',
+    name: 'BotTwoFactor',
     data() {
       return {
         importing: false,

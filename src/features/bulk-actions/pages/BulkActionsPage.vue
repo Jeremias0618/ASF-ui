@@ -26,7 +26,7 @@
     <BulkJobBanner
       v-if="activeJob"
       :job="activeJob"
-      :show-resume="true"
+      :showResume="true"
       @resume="resumeActiveJob"
     ></BulkJobBanner>
 

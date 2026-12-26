@@ -10,10 +10,12 @@ function resolveRef(path, schema) {
 }
 
 function resolve(tree, schema, resolved = new WeakSet()) {
-  if (resolved.has(tree)) return;  // Prevent infinite loop
+  if (resolved.has(tree)) return; // Prevent infinite loop
   resolved.add(tree);
 
-  for (const key of Object.keys(tree)) {
+  const keys = Object.keys(tree);
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
     if (isRef(tree[key])) tree[key] = resolveRef(tree[key].$ref, schema);
     if (isObject(tree[key])) resolve(tree[key], schema, resolved);
   }
@@ -24,3 +26,5 @@ export function dereference(schema) {
   resolve(localSchema, localSchema);
   return localSchema;
 }
+
+export default dereference;

@@ -97,7 +97,9 @@ export const actions = {
   },
   // Explicit calls (after save, rename, login…) always send a fresh request.
   // Periodic polls ({ periodic: true }) never pile up behind a slow response.
-  updateBots: async ({ state, dispatch, commit, rootGetters }, options) => {
+  updateBots: async ({
+    state, dispatch, commit, rootGetters,
+  }, options) => {
     if (!rootGetters['auth/authenticated']) return;
 
     const periodic = !!(options && options.periodic);
@@ -250,7 +252,8 @@ export const getters = {
   status: (state, getters) => status => getters.bots.filter(bot => bot.status === status),
   count: (state, getters) => status => getters.status(status).length,
   gamesRemaining: (state, getters) => getters.bots.reduce((gamesRemaining, bot) => gamesRemaining + bot.gamesToFarm.length, 0),
-  timeRemaining: (state, getters) => Math.max(...getters.bots.map(bot => bot.timeRemainingSeconds)),
+  timeRemaining: (state, getters) => Math.max(0, ...getters.bots.map(bot => bot.timeRemainingSeconds)),
   cardsRemaining: (state, getters) => getters.bots.reduce((cardsRemaining, bot) => cardsRemaining + bot.cardsRemaining, 0),
   botsFarmingCount: (state, getters) => getters.bots.filter(bot => bot.status === 'farming').length,
+  botsConnectedCount: (state, getters) => getters.bots.filter(bot => bot.isConnected).length,
 };

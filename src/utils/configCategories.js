@@ -13,6 +13,27 @@ const asfCategories = [
   { name: Vue.i18n.translate('advanced'), fields: ['Debug', 'DefaultBot'] },
 ];
 
+const asfConfigCategories = [
+  { id: 'general', nameKey: 'asf-config-cat-general', fields: ['SteamOwnerID', 'AutoRestart', 'CurrentCulture', 'CommandPrefix', 'Headless', 'SteamMessagePrefix'] },
+  { id: 'security', nameKey: 'asf-config-cat-security', fields: ['IPC', 'IPCPassword', 'IPCPasswordFormat'] },
+  { id: 'farming', nameKey: 'asf-config-cat-farming', fields: ['FarmingDelay', 'IdleFarmingPeriod', 'MaxFarmingTime', 'MinFarmingDelayAfterBlock', 'ShutdownIfPossible'] },
+  { id: 'trade', nameKey: 'asf-config-cat-trade', fields: ['MaxTradeHoldDuration', 'FilterBadBots', 'LicenseID'] },
+  { id: 'network', nameKey: 'asf-config-cat-network', fields: ['ConnectionTimeout', 'SteamProtocols', 'WebProxy', 'WebProxyPassword', 'WebProxyUsername'] },
+  { id: 'performance', nameKey: 'asf-config-cat-performance', fields: ['OptimizationMode', 'ConfirmationsLimiterDelay', 'GiftsLimiterDelay', 'InventoryLimiterDelay', 'LoginLimiterDelay', 'WebLimiterDelay'] },
+  { id: 'updates', nameKey: 'asf-config-cat-updates', fields: ['UpdateChannel', 'UpdatePeriod'] },
+  { id: 'plugins', nameKey: 'asf-config-cat-plugins', fields: ['PluginsUpdateMode', 'PluginsUpdateList'] },
+  { id: 'advanced', nameKey: 'asf-config-cat-advanced', fields: ['Debug', 'DefaultBot', 'Blacklist'] },
+];
+
+const ASF_BASIC_FIELDS = [
+  'SteamOwnerID', 'AutoRestart', 'CurrentCulture', 'CommandPrefix', 'Headless',
+  'IPC', 'IPCPassword', 'MaxTradeHoldDuration', 'FilterBadBots',
+  'FarmingDelay', 'ConnectionTimeout', 'UpdateChannel', 'UpdatePeriod',
+];
+
+const ASF_SENSITIVE_FIELDS = ['IPC', 'IPCPassword', 'IPCPasswordFormat', 'Headless', 'SteamOwnerID'];
+const ASF_SECRET_FIELDS = ['IPCPassword', 'WebProxyPassword', 'LicenseID'];
+
 const botCategories = [
   { name: Vue.i18n.translate('basic'), fields: ['Name', 'SteamLogin', 'SteamPassword', 'Enabled', 'OnlineStatus', 'BotBehaviour'] },
   { name: Vue.i18n.translate('security'), fields: ['PasswordFormat', 'UseLoginKeys'] },
@@ -37,6 +58,10 @@ const uiCategories = [
 
 export {
   asfCategories,
+  asfConfigCategories,
+  ASF_BASIC_FIELDS,
+  ASF_SENSITIVE_FIELDS,
+  ASF_SECRET_FIELDS,
   botCategories,
   newBotCategories,
   uiCategories,

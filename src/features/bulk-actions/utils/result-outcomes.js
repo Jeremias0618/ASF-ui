@@ -26,27 +26,40 @@ export function isSkippedMutationMessage(message) {
  */
 export function classifyMutationOutcome(row) {
   if (!row) return 'fail';
+  if (row.partial || row.outcome === 'partial') return 'partial';
+  if (row.unconfirmed || row.outcome === 'unconfirmed') return 'fail';
+  if (row.rateLimited || row.outcome === 'rate-limited') return 'fail';
   if (isSkippedMutationMessage(row.message)) return 'skipped';
   if (row.ok) return 'ok';
   return 'fail';
 }
 
 /**
- * @param {Array<{ ok?: boolean, message?: string }>} results
- * @returns {{ ok: number, skipped: number, fail: number, total: number }}
+ * @param {Array<{ ok?: boolean, message?: string, partial?: boolean }>} results
+ * @returns {{
+ *   ok: number,
+ *   skipped: number,
+ *   fail: number,
+ *   partial: number,
+ *   total: number,
+ * }}
  */
 export function summarizeMutationResults(results) {
   const list = Array.isArray(results) ? results : [];
   let ok = 0;
   let skipped = 0;
   let fail = 0;
+  let partial = 0;
 
   list.forEach(row => {
     const outcome = classifyMutationOutcome(row);
     if (outcome === 'ok') ok += 1;
     else if (outcome === 'skipped') skipped += 1;
+    else if (outcome === 'partial') partial += 1;
     else fail += 1;
   });
 
-  return { ok, skipped, fail, total: list.length };
+  return {
+    ok, skipped, fail, partial, total: list.length,
+  };
 }

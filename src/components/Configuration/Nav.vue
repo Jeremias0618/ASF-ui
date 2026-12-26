@@ -23,12 +23,24 @@
 
 <script>
   export const CONFIG_SECTIONS = [
-    { id: 'appearance', icon: 'palette', titleKey: 'configuration-section-appearance', helpKey: 'configuration-section-appearance-help' },
-    { id: 'language', icon: 'language', titleKey: 'configuration-section-language', helpKey: 'configuration-section-language-help' },
-    { id: 'security', icon: 'lock', titleKey: 'configuration-section-security', helpKey: 'configuration-section-security-help' },
-    { id: 'instance', icon: 'power-off', titleKey: 'configuration-section-instance', helpKey: 'configuration-section-instance-help' },
-    { id: 'preferences', icon: 'cogs', titleKey: 'configuration-section-preferences', helpKey: 'configuration-section-preferences-help' },
-    { id: 'related', icon: 'wrench', titleKey: 'configuration-section-related', helpKey: 'configuration-section-related-help' },
+    {
+      id: 'appearance', icon: 'palette', titleKey: 'configuration-section-appearance', helpKey: 'configuration-section-appearance-help',
+    },
+    {
+      id: 'language', icon: 'language', titleKey: 'configuration-section-language', helpKey: 'configuration-section-language-help',
+    },
+    {
+      id: 'security', icon: 'lock', titleKey: 'configuration-section-security', helpKey: 'configuration-section-security-help',
+    },
+    {
+      id: 'instance', icon: 'power-off', titleKey: 'configuration-section-instance', helpKey: 'configuration-section-instance-help',
+    },
+    {
+      id: 'preferences', icon: 'cogs', titleKey: 'configuration-section-preferences', helpKey: 'configuration-section-preferences-help',
+    },
+    {
+      id: 'related', icon: 'wrench', titleKey: 'configuration-section-related', helpKey: 'configuration-section-related-help',
+    },
   ];
 
   export default {

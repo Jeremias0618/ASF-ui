@@ -82,7 +82,7 @@
           class="games-ach__row"
           :class="{
             'is-unlocked': item.unlocked,
-            'is-restricted': item.restricted,
+            'is-restricted': item.restricted
           }"
         >
           <label class="games-ach__pick">
@@ -147,9 +147,9 @@
         error: '',
         detail: null,
         selected: new Set(),
-        placeholderIcon: 'data:image/svg+xml,' + encodeURIComponent(
+        placeholderIcon: `data:image/svg+xml,${encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect fill="#1b2838" width="64" height="64"/></svg>',
-        ),
+        )}`,
       };
     },
     computed: {

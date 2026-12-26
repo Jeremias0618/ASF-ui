@@ -1,6 +1,7 @@
 import { post } from '../../../plugins/http';
-import { parseGameAppId } from '../../bot-social/utils/game-target';
 import { transferInventory } from '../../bot-social/api/bot-social';
+import { parseGameAppId } from '../../bot-social/utils/game-target';
+import { interpretTransferError, interpretTransferResponse } from '../utils/transfer-result';
 
 /**
  * @param {string|string[]} botNames
@@ -141,9 +142,9 @@ export function resolveAppIdsFromInput(raw) {
 
 /**
  * Run inventory transfers grouped by source bot (API allows one source per call).
- * @param {{ sourceBotName: string, assetIds: string[] }[]} batches
+ * @param {{ sourceBotName: string, assetIds: string[], appId?: number, contextId?: number }[]} batches
  * @param {string} targetBotName
- * @param {{ onBatch?: (info: { index: number, total: number, sourceBotName: string }) => void, shouldCancel?: () => boolean }} [hooks]
+ * @param {{ message?: string|null, onBatch?: (info: { index: number, total: number, sourceBotName: string }) => void, shouldCancel?: () => boolean }} [hooks]
  */
 export async function transferInventoryBatches(batches, targetBotName, hooks = {}) {
   const results = [];
@@ -154,23 +155,23 @@ export async function transferInventoryBatches(batches, targetBotName, hooks = {
     hooks.onBatch?.({ index: index + 1, total, sourceBotName: batch.sourceBotName });
     try {
       const payload = await transferInventory(batch.sourceBotName, {
-        assetIds: batch.assetIds,
+        assetIds: (batch.assetIds || []).map(id => String(id)),
         targetBotName,
+        appId: batch.appId,
+        contextId: batch.contextId,
+        message: hooks.message || undefined,
       });
-      const entry = payload?.[batch.sourceBotName] ?? payload;
-      const ok = (entry?.Success ?? entry?.success) !== false;
+      const interpreted = interpretTransferResponse(payload, batch.sourceBotName, {
+        requestedFallback: (batch.assetIds || []).length,
+      });
       results.push({
-        botName: batch.sourceBotName,
-        ok,
-        message: String(entry?.Message ?? entry?.message ?? ''),
-        itemCount: batch.assetIds.length,
+        ...interpreted,
+        itemCount: (batch.assetIds || []).length,
       });
     } catch (err) {
       results.push({
-        botName: batch.sourceBotName,
-        ok: false,
-        message: err?.message || String(err),
-        itemCount: batch.assetIds.length,
+        ...interpretTransferError(err, batch.sourceBotName),
+        itemCount: (batch.assetIds || []).length,
       });
     }
   }

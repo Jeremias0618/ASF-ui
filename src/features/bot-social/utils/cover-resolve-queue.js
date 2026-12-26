@@ -8,6 +8,11 @@ const MAX_CONCURRENT = 2;
 const pending = [];
 let active = 0;
 
+function finishCoverJob() {
+  active -= 1;
+  pump();
+}
+
 function pump() {
   while (active < MAX_CONCURRENT && pending.length) {
     const job = pending.shift();
@@ -15,10 +20,7 @@ function pump() {
     Promise.resolve()
       .then(job.run)
       .then(job.resolve, job.reject)
-      .finally(() => {
-        active -= 1;
-        pump();
-      });
+      .finally(finishCoverJob);
   }
 }
 
@@ -33,3 +35,5 @@ export function enqueueCoverResolve(run) {
     pump();
   });
 }
+
+export default enqueueCoverResolve;

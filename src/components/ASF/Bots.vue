@@ -42,7 +42,7 @@
       sortDefault() {
         if (!this.orderBotsNumeric) return undefined;
 
-        return function(a, b) {
+        return function compareBotNames(a, b) {
           return a.name - b.name;
         };
       },
@@ -70,8 +70,8 @@
 <style lang="scss">
   .bots {
     display: grid;
-    grid-gap: 1em;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-gap: 0.65em;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     min-height: 0;
 
     @media screen and (max-width: 1366px) {
@@ -85,20 +85,17 @@
 
   .bot-placeholder {
     align-items: center;
-    background: var(--color-background-light);
-    border-radius: 0 0 4px 4px;
+    background: var(--h2-shell, var(--color-background-light));
+    border: 1px solid var(--h2-border, transparent);
+    border-radius: 9px;
     border-top: 3px solid var(--color-status);
+    box-sizing: border-box;
     cursor: pointer;
     display: flex;
-    height: 2.25em;
     justify-content: center;
-    padding: 0.5em;
+    min-height: 60px;
+    padding: 8px 10px;
     transition: border .3s;
-
-    &--big {
-      font-size: 1.25rem;
-      height: auto;
-    }
   }
 
   .bot-placeholder__button {

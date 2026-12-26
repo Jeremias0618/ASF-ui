@@ -14,8 +14,8 @@
         <GamesBrowseToolbar
           :query.sync="query"
           :busy="loading"
-          :show-refresh="false"
-          :has-active-filters="hasActiveFilters"
+          :showRefresh="false"
+          :hasActiveFilters="hasActiveFilters"
           :filters-aria-label="$t('bot-social-games-filters')"
           @clear-filters="clearFilters"
         >
@@ -32,7 +32,7 @@
                 compact
                 aria-labelledby="games-filter-ownership-label"
                 :options="ownershipOptions"
-                :search-placeholder="$t('bot-social-games-filter-search-options')"
+                :searchPlaceholder="$t('bot-social-games-filter-search-options')"
               ></AsfSelect>
             </div>
             <div class="bot-social-games__field">
@@ -44,7 +44,7 @@
                 compact
                 aria-labelledby="games-filter-achievements-label"
                 :options="achievementsOptions"
-                :search-placeholder="$t('bot-social-games-filter-search-options')"
+                :searchPlaceholder="$t('bot-social-games-filter-search-options')"
               ></AsfSelect>
             </div>
             <div class="bot-social-games__field">
@@ -56,7 +56,7 @@
                 compact
                 aria-labelledby="games-filter-cards-label"
                 :options="cardsOptions"
-                :search-placeholder="$t('bot-social-games-filter-search-options')"
+                :searchPlaceholder="$t('bot-social-games-filter-search-options')"
               ></AsfSelect>
             </div>
             <div class="bot-social-games__field">
@@ -69,7 +69,7 @@
                 searchable
                 aria-labelledby="games-filter-type-label"
                 :options="typeOptions"
-                :search-placeholder="$t('bot-social-games-filter-search-options')"
+                :searchPlaceholder="$t('bot-social-games-filter-search-options')"
               ></AsfSelect>
             </div>
           </template>
@@ -78,27 +78,27 @@
 
       <AddPanel
         v-if="panelMode === 'add'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
         @added="onGameAdded"
       ></AddPanel>
 
       <WishlistPanel
         v-else-if="panelMode === 'wishlist'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></WishlistPanel>
 
       <DiscoveryPanel
         v-else-if="panelMode === 'discovery'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></DiscoveryPanel>
 
       <StatsPanel
         v-show="panelMode === 'stats'"
         v-if="statsMounted"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></StatsPanel>
 
@@ -124,7 +124,7 @@
             class="bot-social-games"
             :class="[
               `bot-social-games--${browseVariant}`,
-              { 'is-refreshing': loading },
+              { 'is-refreshing': loading }
             ]"
           >
             <CoverTile
@@ -140,7 +140,7 @@
               {{ $t('bot-social-games-show-more', {
                 n: Math.min(RENDER_CHUNK, filteredGames.length - visibleGames.length),
                 shown: visibleGames.length,
-                total: filteredGames.length,
+                total: filteredGames.length
               }) }}
             </button>
           </div>
@@ -311,7 +311,7 @@
       },
     },
     watch: {
-      botName: {
+      'botName': {
         immediate: true,
         handler() {
           this.bootstrap();
@@ -323,7 +323,7 @@
       filteredGames() {
         this.renderCount = Math.min(INITIAL_RENDER, this.filteredGames.length || INITIAL_RENDER);
       },
-      '$route.query.view'() {
+      '$route.query.view': function onGamesViewQuery() {
         this.syncPanelFromRoute();
       },
     },

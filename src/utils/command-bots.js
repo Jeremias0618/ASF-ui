@@ -30,14 +30,15 @@ export function encodeBotsArgument(argsText, botNames) {
   if (exact) return encodeBotNameForCommand(exact);
 
   if (text.includes(',')) {
-    return text.split(',').map((part) => {
+    return text.split(',').map(part => {
       const trimmed = part.trim();
       const bot = sorted.find(name => name.toLowerCase() === trimmed.toLowerCase());
       return bot ? encodeBotNameForCommand(bot) : trimmed;
     }).join(',');
   }
 
-  for (const name of sorted) {
+  for (let i = 0; i < sorted.length; i++) {
+    const name = sorted[i];
     if (!text.toLowerCase().startsWith(name.toLowerCase())) continue;
     const after = text.slice(name.length);
     if (after === '' || after[0] === ' ' || after[0] === ',') {

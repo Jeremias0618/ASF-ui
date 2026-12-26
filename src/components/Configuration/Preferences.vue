@@ -3,7 +3,7 @@
     icon="cogs"
     :title="$t('configuration-section-preferences')"
     :lead="$t('configuration-section-preferences-lead')"
-    title-id="config-preferences-title"
+    titleId="config-preferences-title"
   >
     <template #action>
       <router-link class="config-card__link" :to="{ name: 'ui-config' }">

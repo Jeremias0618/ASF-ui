@@ -3,7 +3,7 @@
     <div class="home2-shell" :class="{ 'home2-shell--collapsed': collapsed }">
       <HomeSidebar
         :expanded="expanded"
-        :mobile-open="mobileOpen"
+        :mobileOpen="mobileOpen"
         @toggle-mobile="toggleMobile"
         @close-mobile="closeMobile"
         @open-search="openSearch"
@@ -11,7 +11,7 @@
 
       <div class="home2-shell__main">
         <HomeHeader
-          :mobile-open="mobileOpen"
+          :mobileOpen="mobileOpen"
           @toggle="onHeaderToggle"
           @open-search="openSearch"
         ></HomeHeader>

@@ -20,3 +20,5 @@ export function pageEntries(page, lastPage) {
   });
   return entries;
 }
+
+export default pageEntries;

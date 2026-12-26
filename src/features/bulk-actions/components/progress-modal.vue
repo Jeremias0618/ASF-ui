@@ -88,6 +88,10 @@
             <dt>{{ $t('bulk-actions-results-skipped-label') }}</dt>
             <dd>{{ summary.skipped }}</dd>
           </div>
+          <div v-if="summary.partial" class="bulk-run-modal__stat is-skip">
+            <dt>{{ $t('bulk-actions-results-partial-label') }}</dt>
+            <dd>{{ summary.partial }}</dd>
+          </div>
           <div class="bulk-run-modal__stat is-fail">
             <dt>{{ $t('bulk-actions-results-fail-label') }}</dt>
             <dd>{{ summary.fail }}</dd>
@@ -97,6 +101,17 @@
         <p v-if="summary.skipped" class="bulk-run-modal__skip-hint">
           {{ $t('bulk-actions-results-skipped-hint') }}
         </p>
+        <p v-if="summary.partial" class="bulk-run-modal__skip-hint">
+          {{ $t('bulk-action-inventory-partial-hint') }}
+        </p>
+
+        <ul v-if="results.length" class="bulk-run-modal__results">
+          <li v-for="(row, index) in results" :key="`${row.botName || 'bot'}-${index}`">
+            <strong>{{ row.botName }}</strong>
+            <span>{{ outcomeLabel(row) }}</span>
+            <span v-if="row.message" class="bulk-run-modal__result-message">{{ row.message }}</span>
+          </li>
+        </ul>
 
         <footer class="bulk-run-modal__foot bulk-run-modal__foot--end">
           <button
@@ -114,7 +129,7 @@
 </template>
 
 <script>
-  import { summarizeMutationResults } from '../utils/result-outcomes';
+  import { classifyMutationOutcome, summarizeMutationResults } from '../utils/result-outcomes';
 
   let progressSeq = 0;
 
@@ -165,6 +180,15 @@
       },
     },
     methods: {
+      outcomeLabel(row) {
+        if (row?.unconfirmed) return this.$t('bulk-action-inventory-unconfirmed');
+        if (row?.rateLimited) return this.$t('bot-social-rate-limited');
+        const outcome = classifyMutationOutcome(row);
+        if (outcome === 'partial') return this.$t('bulk-action-inventory-partial');
+        if (outcome === 'ok') return this.$t('bulk-actions-result-ok');
+        if (outcome === 'skipped') return this.$t('bulk-actions-results-skipped-label');
+        return this.$t('bulk-actions-result-fail');
+      },
       focusPanel() {
         this.$nextTick(() => {
           const target = this.$refs.doneBtn || this.$refs.panel;

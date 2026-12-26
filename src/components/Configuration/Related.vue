@@ -3,7 +3,7 @@
     icon="wrench"
     :title="$t('configuration-section-related')"
     :lead="$t('configuration-section-related-lead')"
-    title-id="config-related-title"
+    titleId="config-related-title"
   >
     <div class="config-links">
       <router-link
@@ -34,10 +34,18 @@
     computed: {
       links() {
         return [
-          { route: 'asf-config', icon: 'edit', titleKey: 'asf-config', helpKey: 'asf-config-lead' },
-          { route: 'ui-config', icon: 'cogs', titleKey: 'ui-config', helpKey: 'ui-config-lead' },
-          { route: 'mass-editor', icon: 'paste', titleKey: 'mass-editor', helpKey: 'mass-editor-lead' },
-          { route: 'asf-bans', icon: 'ban', titleKey: 'asf-bans', helpKey: 'asf-bans-lead' },
+          {
+            route: 'asf-config', icon: 'edit', titleKey: 'asf-config', helpKey: 'asf-config-lead',
+          },
+          {
+            route: 'ui-config', icon: 'cogs', titleKey: 'ui-config', helpKey: 'ui-config-lead',
+          },
+          {
+            route: 'mass-editor', icon: 'paste', titleKey: 'mass-editor', helpKey: 'mass-editor-lead',
+          },
+          {
+            route: 'asf-bans', icon: 'ban', titleKey: 'asf-bans', helpKey: 'asf-bans-lead',
+          },
         ];
       },
     },

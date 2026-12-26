@@ -55,12 +55,12 @@ export const mutations = {
     state.darkMode = Boolean(value);
     state.themeMode = value ? 'dark' : 'light';
   },
-  toggleDarkMode: (state) => {
+  toggleDarkMode: state => {
     const next = !state.darkMode;
     state.darkMode = next;
     state.themeMode = next ? 'dark' : 'light';
   },
-  syncSystemDarkMode: (state) => {
+  syncSystemDarkMode: state => {
     if (state.themeMode === 'system') {
       state.darkMode = systemPrefersDark();
     }

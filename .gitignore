@@ -9,3 +9,30 @@ notes.txt
 package-lock.json
 npm-shrinkwrap.json
 yarn.lock
+
+# Local development environments
+/ASF-Dev/
+/.dev/
+/.local/
+/artifacts/
+/release/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Runtime files
+*.log
+*.pid
+ipc-password.txt
+
+# Credentials and authentication
+*.maFile
+*.key
+*.pfx
+*.p12
+
+# Local editor settings
+.vscode/*.local.json
+.cursor/local/

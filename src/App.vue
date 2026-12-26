@@ -51,7 +51,7 @@
         return `theme-${this.theme}`;
       },
       isBareLayout() {
-        const name = this.$route.name;
+        const { name } = this.$route;
         const path = this.$route.path || '';
         if (this.$route.meta && this.$route.meta.bare) return true;
         if (name && BARE_ROUTES.has(name)) return true;
@@ -387,6 +387,18 @@
     --h2-brand: var(--color-theme, #367fa9);
     --h2-brand-600: var(--color-theme-dark, #2f6d91);
     --h2-brand-50: color-mix(in srgb, var(--color-theme, #367fa9) 12%, transparent);
+    --h2-tone-blue: #1d4ed8;
+    --h2-tone-blue-bg: rgba(29, 78, 216, 0.1);
+    --h2-tone-green: #15803d;
+    --h2-tone-green-bg: rgba(21, 128, 61, 0.11);
+    --h2-tone-cyan: #0e7490;
+    --h2-tone-cyan-bg: rgba(14, 116, 144, 0.11);
+    --h2-tone-purple: #6d28d9;
+    --h2-tone-purple-bg: rgba(109, 40, 217, 0.1);
+    --h2-tone-amber: #b45309;
+    --h2-tone-amber-bg: rgba(180, 83, 9, 0.12);
+    --h2-tone-slate: #475467;
+    --h2-tone-slate-bg: rgba(71, 84, 103, 0.1);
 
     background: #f7f9fb;
     font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -402,11 +414,23 @@
       --h2-field: #334155;
       --h2-border: rgba(255, 255, 255, 0.1);
       --h2-ink: #f8fafc;
-      --h2-muted: #94a3b8;
-      --h2-muted-2: #cbd5e1;
+      --h2-muted: #cbd5e1;
+      --h2-muted-2: #a5b4c8;
       --h2-brand: var(--color-theme-light, var(--color-theme, #5b9fff));
       --h2-brand-600: var(--color-theme-light, var(--color-theme, #5b9fff));
       --h2-brand-50: color-mix(in srgb, var(--color-theme, #5b9fff) 26%, transparent);
+      --h2-tone-blue: #93c5fd;
+      --h2-tone-blue-bg: rgba(147, 197, 253, 0.16);
+      --h2-tone-green: #6ee7b7;
+      --h2-tone-green-bg: rgba(110, 231, 183, 0.16);
+      --h2-tone-cyan: #67e8f9;
+      --h2-tone-cyan-bg: rgba(103, 232, 249, 0.16);
+      --h2-tone-purple: #c4b5fd;
+      --h2-tone-purple-bg: rgba(196, 181, 253, 0.16);
+      --h2-tone-amber: #fcd34d;
+      --h2-tone-amber-bg: rgba(252, 211, 77, 0.16);
+      --h2-tone-slate: #cbd5e1;
+      --h2-tone-slate-bg: rgba(203, 213, 225, 0.12);
       background: #111827;
     }
 

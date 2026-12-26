@@ -11,35 +11,72 @@ on:
         required: false
         type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
-  group: ui-release-${{ github.workflow }}-${{ github.ref }}
+  group: ui-release-${{ github.workflow }}-${{ github.event.inputs.tag || github.ref }}
   cancel-in-progress: false
 
 env:
   NODE_JS_VERSION: "lts/*"
+  GITLEAKS_VERSION: 8.30.1
 
 jobs:
-  release:
-    name: Pack www and publish GitHub Release
+  validate:
+    name: Validate tagged commit and artifact
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
 
     steps:
+      - name: Resolve tag
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            tag="$INPUT_TAG"
+          else
+            tag="$REF_NAME"
+          fi
+          if [ -z "$tag" ]; then
+            echo "A tag is required."
+            exit 1
+          fi
+          case "$tag" in
+            v*) ;;
+            *) echo "Tag must start with v."; exit 1 ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           show-progress: false
+          fetch-depth: 0
+          ref: ${{ steps.meta.outputs.tag }}
+
+      - name: Verify tag commit
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git rev-parse --verify "refs/tags/${TAG}^{commit}"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/${TAG}^{commit}")"
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
           version: 11.5.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_JS_VERSION }}
           cache: pnpm
@@ -47,31 +84,156 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Validate English and Spanish keys
+        run: node scripts/check-i18n-keys.js
+
+      - name: Secret scan repository
+        run: |
+          set -euo pipefail
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  ${archive}" | sha256sum -c -
+          tar -xzf "$archive" gitleaks
+          ./gitleaks detect --source . --redact --exit-code 1
+          ./gitleaks version
+
+      - name: Audit high and critical advisories
+        run: pnpm audit --audit-level high
+
       - name: Build
         run: pnpm run deploy
 
-      - name: Pack ZIP
-        run: |
-          test -f dist/index.html
-          mkdir -p release
-          (cd dist && zip -r ../release/ASF-ui.zip .)
-          unzip -l release/ASF-ui.zip | head
+      - name: Verify distribution artifact
+        run: node scripts/check-dist.js
 
+      - name: Secret scan distribution
+        run: ./gitleaks detect --source dist --no-git --redact --exit-code 1
+
+      - name: Pack ZIP and checksum
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          mkdir -p release extracted
+          (cd dist && zip -r ../release/ASF-ui.zip .)
+          unzip -l release/ASF-ui.zip
+          if unzip -l release/ASF-ui.zip | grep -E '\.map$|ipc-password|\.maFile|\.env|\.log$|\.bot\.json|ASF\.json'; then
+            echo "ZIP contains forbidden files."
+            exit 1
+          fi
+          unzip -q release/ASF-ui.zip -d extracted
+          node scripts/check-dist.js extracted
+          ./gitleaks detect --source extracted --no-git --redact --exit-code 1
+          (cd release && sha256sum ASF-ui.zip > ASF-ui.zip.sha256)
+          test -s release/ASF-ui.zip.sha256
+
+      - name: Upload release candidate
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          if-no-files-found: error
+          name: asf-ui-release
+          path: |
+            release/ASF-ui.zip
+            release/ASF-ui.zip.sha256
+
+  validate-windows:
+    name: Validate PowerShell on Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
       - name: Resolve tag
         id: meta
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.tag }}" ]; then
-            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            tag="$INPUT_TAG"
           else
-            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            tag="$REF_NAME"
           fi
+          if [ -z "$tag" ]; then
+            echo "A tag is required."
+            exit 1
+          fi
+          case "$tag" in
+            v*) ;;
+            *) echo "Tag must start with v."; exit 1 ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          show-progress: false
+          fetch-depth: 0
+          ref: ${{ steps.meta.outputs.tag }}
+
+      - name: Parse PowerShell scripts
+        shell: powershell
+        run: |
+          $failed = $false
+          Get-ChildItem -Path scripts -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors) {
+              $failed = $true
+              $errors | ForEach-Object { Write-Error "$($_.Extent.File): $($_.Message)" }
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Parse PowerShell scripts with PowerShell 7
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -Path scripts -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors) {
+              $failed = $true
+              $errors | ForEach-Object { Write-Error "$($_.Extent.File): $($_.Message)" }
+            }
+          }
+          if ($failed) { exit 1 }
+
+  release:
+    name: Pack www and publish GitHub Release
+    needs: [validate, validate-windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download validated artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: asf-ui-release
+          path: release
+
+      - name: Verify checksum
+        run: |
+          set -euo pipefail
+          test -f release/ASF-ui.zip
+          test -f release/ASF-ui.zip.sha256
+          (cd release && sha256sum -c ASF-ui.zip.sha256)
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631 # v2.2.2
         with:
-          tag_name: ${{ steps.meta.outputs.tag }}
-          files: release/ASF-ui.zip
+          tag_name: ${{ needs.validate.outputs.tag }}
+          files: |
+            release/ASF-ui.zip
+            release/ASF-ui.zip.sha256
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

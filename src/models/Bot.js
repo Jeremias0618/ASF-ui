@@ -1,5 +1,11 @@
 import Vue from 'vue';
 import store from '../store';
+import {
+  customIdleNameOf,
+  getBotActivity,
+  getBotConnection,
+  idleAppIdsOf,
+} from '../utils/botActivity';
 
 const timeSpanRegex = /(?:(\d+).)?(\d{2}):(\d{2}):(\d{2})(?:.?(\d{7}))?/;
 
@@ -9,6 +15,8 @@ export const BotStatus = {
   ONLINE: 'online',
   FARMING: 'farming',
 };
+
+export { BotActivity, BotConnection } from '../utils/botActivity';
 
 export class Bot {
   constructor(data) {
@@ -36,6 +44,22 @@ export class Bot {
     this.gamesToFarm = data.CardsFarmer.GamesToFarm;
     this.timeRemaining = data.CardsFarmer.TimeRemaining;
     this.currentGamesFarming = data.CardsFarmer.CurrentGamesFarming;
+  }
+
+  get idleAppIds() {
+    return idleAppIdsOf(this);
+  }
+
+  get customIdleName() {
+    return customIdleNameOf(this);
+  }
+
+  get connection() {
+    return getBotConnection(this);
+  }
+
+  get activity() {
+    return getBotActivity(this);
   }
 
   get status() {

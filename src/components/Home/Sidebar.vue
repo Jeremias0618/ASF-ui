@@ -204,6 +204,27 @@
     'asf-config': ['asf-config', 'password-hash'],
   };
 
+  // Space between the rail's right edge and the tooltip body (the arrow sits inside it).
+  const RAIL_TOOLTIP_GAP = 10;
+
+  const RAIL_TOOLTIP_POPPER_OPTIONS = {
+    modifiers: {
+      // Rail buttons have different widths; anchor every tooltip to the rail edge instead.
+      railEdge: {
+        enabled: true,
+        order: 250,
+        fn(data) {
+          const rail = data.instance.reference.closest('.home2-sidebar');
+          if (!rail || !data.placement.startsWith('right')) return data;
+          const edgeDelta = rail.getBoundingClientRect().right - data.instance.reference.getBoundingClientRect().right;
+          data.offsets.popper.left = data.offsets.reference.left + data.offsets.reference.width + edgeDelta + RAIL_TOOLTIP_GAP;
+          return data;
+        },
+      },
+      flip: { enabled: false },
+    },
+  };
+
   export default {
     name: 'HomeSidebar',
     props: {
@@ -266,17 +287,20 @@
           this.railTimer = null;
         }
       },
-      /** Tooltip only while the desktop rail is collapsed (icons only). */
+      /** Tooltip only once the desktop rail has finished collapsing (icons only). */
       railTip(content) {
-        if (!this.collapsed || !content) return '';
+        if (!this.collapsed || !this.railReady || !content) return '';
         return {
           content: String(content),
           html: false,
           placement: 'right',
           container: 'body',
-          delay: { show: 80, hide: 0 },
-          offset: 10,
-          classes: 'tooltip home2-rail-tooltip',
+          // The default scrollParent is the 4rem-wide rail, which squeezed the tooltip over the icon.
+          boundariesElement: 'viewport',
+          popperOptions: RAIL_TOOLTIP_POPPER_OPTIONS,
+          delay: { show: 110, hide: 0 },
+          // Rendered in <body>, outside .app, so the theme travels as a class.
+          classes: `tooltip home2-rail-tooltip ${this.darkMode ? 'is-dark' : 'is-light'}`,
         };
       },
       isActive(routeName) {
@@ -894,38 +918,95 @@
 </style>
 
 <style lang="scss">
-  /* Appended to body — keep outside scoped/component cascade assumptions. */
+  /* Appended to body (outside .app), so the theme comes from the is-light / is-dark class. */
   .tooltip.home2-rail-tooltip {
-    font-size: 0.8rem;
+    --rail-tip-bg: #101828;
+    --rail-tip-border: #1d2939;
+    --rail-tip-ink: #f9fafb;
+    --rail-tip-shadow: 0 2px 4px -2px rgba(16, 24, 40, 0.12), 0 12px 24px -6px rgba(16, 24, 40, 0.3);
+
+    font-size: 13.5px;
+    line-height: 1.35;
     pointer-events: none;
     z-index: 10050 !important;
 
+    &.is-dark {
+      --rail-tip-bg: #2a3548;
+      --rail-tip-border: rgba(255, 255, 255, 0.12);
+      --rail-tip-ink: #f8fafc;
+      --rail-tip-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.3), 0 14px 28px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Spacing comes from the railEdge Popper modifier, not from the global 5px margin. */
+    &[x-placement] {
+      margin: 0;
+    }
+
     .tooltip-inner {
-      background: #1f2937;
-      border: 1px solid #374151;
-      border-radius: 0.5rem;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
-      color: #f9fafb;
-      font-weight: 500;
-      max-width: 16rem;
-      padding: 0.4rem 0.7rem;
-      white-space: nowrap;
+      background: var(--rail-tip-bg);
+      border: 1px solid var(--rail-tip-border);
+      border-radius: 8px;
+      box-shadow: var(--rail-tip-shadow);
+      color: var(--rail-tip-ink);
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      max-width: min(16rem, calc(100vw - 6rem));
+      overflow-wrap: anywhere;
+      padding: 8px 12px;
+      width: max-content;
     }
 
     .tooltip-arrow {
-      border-color: #1f2937;
+      border-color: var(--rail-tip-bg);
+    }
+
+    &[x-placement^="right"] .tooltip-arrow {
+      border-width: 6px 6px 6px 0;
+      left: -6px;
+      margin: 0;
+    }
+
+    /* Animate the inner content only; the outer node is positioned by Popper. */
+    &[aria-hidden='false'] {
+      transition: none;
+
+      .tooltip-inner,
+      .tooltip-arrow {
+        animation: home2-rail-tip-in 170ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+    }
+
+    &[aria-hidden='true'] {
+      transition: opacity 90ms ease, visibility 90ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &[aria-hidden='false'] .tooltip-inner,
+      &[aria-hidden='false'] .tooltip-arrow {
+        animation-name: home2-rail-tip-fade;
+      }
     }
   }
 
-  .app:not(.app--dark-mode) .tooltip.home2-rail-tooltip {
-    .tooltip-inner {
-      background: #101828;
-      border-color: #1d2939;
-      color: #f9fafb;
+  @keyframes home2-rail-tip-in {
+    from {
+      opacity: 0;
+      transform: translateX(-5px);
     }
 
-    .tooltip-arrow {
-      border-color: #101828;
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes home2-rail-tip-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
     }
   }
 </style>

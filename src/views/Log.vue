@@ -16,7 +16,7 @@
   import AsfLog from '../components/ASF/Log.vue';
 
   export default {
-    name: 'Log',
+    name: 'LogView',
     metaInfo() {
       return {
         title: this.$t('log'),

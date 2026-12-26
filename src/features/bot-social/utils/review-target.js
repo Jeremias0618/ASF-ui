@@ -8,3 +8,5 @@ export function isLikelyReviewUrl(raw) {
   if (!value) return false;
   return /steamcommunity\.com\/(?:id|profiles)\/[^/?#]+\/recommended\/\d+/i.test(value);
 }
+
+export default isLikelyReviewUrl;

@@ -15,6 +15,8 @@ module.exports = {
     historyApiFallback: true,
     open: true,
     client: {
+      // HMR socket follows the page origin, so both localhost and 127.0.0.1 work with --host.
+      webSocketURL: 'auto://0.0.0.0:0/ws',
       overlay: {
         errors: true,
         warnings: false,
@@ -22,8 +24,9 @@ module.exports = {
     },
     proxy: [
       {
-        context: ['/api', '/swagger'],
-        target: 'http://localhost:1242',
+        // ASF IPC routes are case-insensitive (/Api/ASF == /api/asf).
+        context: pathname => /^\/(api|swagger)(\/|$)/i.test(pathname),
+        target: process.env.ASF_IPC_URL || 'http://localhost:1242',
         ws: true,
       },
     ],

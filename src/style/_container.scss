@@ -5,12 +5,8 @@
 }
 
 .main-container--bot-profile {
-  /* Wider so bot action icons (config, social, bgr, 2fa, …) fit on one row */
-  width: min(34rem, calc(100vw - 3rem));
-
-  @media screen and (max-width: 530px) {
-    width: auto;
-  }
+  /* The profile shell is sized by the modal; fill that width so covers can form a grid. */
+  width: 100%;
 }
 
 .main-container--center {

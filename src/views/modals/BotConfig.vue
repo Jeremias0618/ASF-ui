@@ -74,7 +74,8 @@
   import '../../style/bot-form-modal.scss';
 
   function stripBotName(model) {
-    const { Name, ...config } = model || {};
+    const config = { ...(model || {}) };
+    delete config.Name;
     return config;
   }
 

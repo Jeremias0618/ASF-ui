@@ -9,7 +9,8 @@ const MAX_WARMED = 500;
 export function prefetchImageUrls(urls) {
   if (!Array.isArray(urls) || !urls.length) return;
 
-  for (const url of urls) {
+  for (let i = 0; i < urls.length; i++) {
+    const url = urls[i];
     if (!url || warmed.has(url)) continue;
     if (warmed.size >= MAX_WARMED) warmed.clear();
     warmed.add(url);
@@ -36,11 +37,14 @@ export function prefetchInventoryPageIcons(items, page, pageSize) {
   const safePage = Math.min(Math.max(1, page || 1), totalPages);
   const urls = [];
 
-  for (const p of [safePage - 1, safePage, safePage + 1]) {
+  const pages = [safePage - 1, safePage, safePage + 1];
+  for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
+    const p = pages[pageIndex];
     if (p < 1 || p > totalPages) continue;
     const start = (p - 1) * pageSize;
     const slice = items.slice(start, start + pageSize);
-    for (const item of slice) {
+    for (let itemIndex = 0; itemIndex < slice.length; itemIndex++) {
+      const item = slice[itemIndex];
       if (item?.iconUrl) urls.push(item.iconUrl);
     }
   }

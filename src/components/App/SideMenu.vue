@@ -119,6 +119,18 @@
       darkMode: 'storage/darkMode',
       theme: 'storage/theme',
     }),
+    watch: {
+      sideMenu(isOpen) {
+        if (isOpen) {
+          window.addEventListener('keydown', this.onKeydown);
+        } else {
+          window.removeEventListener('keydown', this.onKeydown);
+        }
+      },
+    },
+    beforeDestroy() {
+      window.removeEventListener('keydown', this.onKeydown);
+    },
     methods: {
       ...mapActions({
         changeTheme: 'storage/changeTheme',
@@ -140,18 +152,6 @@
           this.closeMenu();
         }
       },
-    },
-    watch: {
-      sideMenu(isOpen) {
-        if (isOpen) {
-          window.addEventListener('keydown', this.onKeydown);
-        } else {
-          window.removeEventListener('keydown', this.onKeydown);
-        }
-      },
-    },
-    beforeDestroy() {
-      window.removeEventListener('keydown', this.onKeydown);
     },
   };
 </script>

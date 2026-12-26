@@ -152,7 +152,9 @@
         support: 'checking',
         supportError: '',
         /** What the installed plugin DLL can do: read always, publish / edit announced separately. */
-        caps: { read: false, publish: false, edit: false, editNeedsPluginUpdate: false },
+        caps: {
+          read: false, publish: false, edit: false, editNeedsPluginUpdate: false,
+        },
         refreshing: false,
         library: { status: 'idle', games: [], error: '' },
         /** Page, search and open review of each tab: kept here so they survive the detail and the editor. */

@@ -25,5 +25,6 @@ export async function getType(name) {
 
 export async function getDefinitions(name) {
   const schema = await getSchema();
-  return schema.components.schemas[name]['x-definition'];
+  // Trimmed ASF builds (7.0+) may omit schemas such as ECurrencyCode from swagger.json.
+  return schema.components.schemas[name]?.['x-definition'] ?? {};
 }

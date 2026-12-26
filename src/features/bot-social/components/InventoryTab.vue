@@ -9,26 +9,26 @@
 
     <TradeOffersPanel
       v-if="panelMode === 'trades'"
-      :bot-name="botName"
+      :botName="botName"
       @plugin-missing="$emit('plugin-missing')"
     ></TradeOffersPanel>
 
     <template v-else>
       <InventoryChrome
         :query.sync="query"
-        :kind-filter.sync="kindFilter"
-        :game-filter.sync="gameFilter"
-        :status-filter.sync="statusFilter"
-        :shown-count="filteredItems.length"
-        :total-count="items.length"
-        :select-mode="selectMode"
-        :select-disabled="loading || transferring"
+        :kindFilter.sync="kindFilter"
+        :gameFilter.sync="gameFilter"
+        :statusFilter.sync="statusFilter"
+        :shownCount="filteredItems.length"
+        :totalCount="items.length"
+        :selectMode="selectMode"
+        :selectDisabled="loading || transferring"
         :refreshing="refreshing"
-        :refresh-disabled="loading || refreshing || transferring"
-        :has-active-filters="hasActiveFilters"
-        :type-options="typeSelectOptions"
-        :game-options="gameSelectOptions"
-        :status-options="statusSelectOptions"
+        :refreshDisabled="loading || refreshing || transferring"
+        :hasActiveFilters="hasActiveFilters"
+        :typeOptions="typeSelectOptions"
+        :gameOptions="gameSelectOptions"
+        :statusOptions="statusSelectOptions"
         @toggle-select="toggleSelectMode"
         @refresh="refresh"
         @clear-filters="clearFilters"
@@ -45,16 +45,16 @@
 
         <div v-else class="steam-inv__shell">
           <InventoryItemGrid
-            :page-items="pageItems"
+            :pageItems="pageItems"
             :page="page"
-            :total-pages="totalPages"
-            :page-transition-name="pageTransitionName"
-            :selected-id="selectedId"
-            :selected-on-page="selectedOnPage"
-            :select-mode="selectMode"
-            :checked-ids="checkedIds"
-            :checked-count="checkedCount"
-            :filtered-tradable-count="filteredTradableCount"
+            :totalPages="totalPages"
+            :pageTransitionName="pageTransitionName"
+            :selectedId="selectedId"
+            :selectedOnPage="selectedOnPage"
+            :selectMode="selectMode"
+            :checkedIds="checkedIds"
+            :checkedCount="checkedCount"
+            :filteredTradableCount="filteredTradableCount"
             :transferring="transferring"
             @cell-click="onCellClick"
             @select-all="selectAllFilteredTradable"
@@ -66,8 +66,8 @@
 
           <InventoryItemDetail
             :item="selectedItem"
-            :tag-summary="tagSummary"
-            :preview-hd-ready="previewHdReady"
+            :tagSummary="tagSummary"
+            :previewHdReady="previewHdReady"
             :transferring="transferring"
             @preview-hd-load="onPreviewHdLoad"
             @preview-hd-error="onPreviewHdError"
@@ -79,8 +79,8 @@
 
     <TransferDialog
       :open="transferOpen"
-      :source-bot-name="botName"
-      :asset-ids="transferAssetIds"
+      :sourceBotName="botName"
+      :assetIds="transferAssetIds"
       :submitting="transferring"
       @cancel="closeTransferDialog"
       @confirm="onTransferConfirm"
@@ -263,7 +263,7 @@
       },
     },
     watch: {
-      botName: {
+      'botName': {
         immediate: true,
         handler(name) {
           this.resetViewState();
@@ -294,7 +294,7 @@
       page() {
         this.warmNearbyIcons();
       },
-      '$route.query.view'() {
+      '$route.query.view': function onInventoryViewQuery() {
         this.syncPanelFromRoute();
       },
     },

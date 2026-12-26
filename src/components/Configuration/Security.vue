@@ -3,7 +3,7 @@
     icon="lock"
     :title="$t('configuration-password-title')"
     :lead="statusHelp"
-    title-id="config-security-title"
+    titleId="config-security-title"
   >
     <div v-if="loading" class="config-loading" role="status">
       <FontAwesomeIcon icon="spinner" spin></FontAwesomeIcon>

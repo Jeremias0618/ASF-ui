@@ -63,7 +63,7 @@
   import { clearAuthenticationRequiredCache } from '../utils/ipc-password-status';
 
   export default {
-    name: 'Login',
+    name: 'LoginView',
     metaInfo() {
       return {
         title: this.$t('login-title'),
@@ -135,7 +135,6 @@
           await this.$store.dispatch('auth/updateStatus');
           if (this.status === STATUS.AUTHENTICATED) {
             this.redirect();
-            return;
           }
         } catch (err) {
           this.$error(err.message);

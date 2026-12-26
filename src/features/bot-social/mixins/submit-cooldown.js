@@ -53,3 +53,5 @@ export function createSubmitCooldownMixin(cooldownMs) {
     },
   };
 }
+
+export default createSubmitCooldownMixin;

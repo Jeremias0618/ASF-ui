@@ -52,8 +52,9 @@ export function isBenignNavigationError(err) {
  * @param {string|(() => string)} [confirmMessage]
  * @returns {boolean} true when navigation may continue
  */
-export function confirmLeaveIfNeeded(isDirty = dirty, confirmMessage) {
-  const dirtyState = typeof isDirty === 'function' ? isDirty() : Boolean(isDirty);
+export function confirmLeaveIfNeeded(isDirty, confirmMessage) {
+  const dirtySource = isDirty === undefined ? dirty : isDirty;
+  const dirtyState = typeof dirtySource === 'function' ? dirtySource() : Boolean(dirtySource);
   if (!dirtyState) return true;
 
   const text = typeof confirmMessage === 'function'

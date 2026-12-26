@@ -14,17 +14,18 @@
         v-if="panelMode === 'send'"
         :target.sync="addTarget"
         :submitting="mutating"
-        :cooldown-seconds="sendCooldownSec"
+        :cooldownSeconds="sendCooldownSec"
+        :botName="botName"
         @submit="onAdd"
       ></FriendsComposePanel>
 
       <template v-else>
         <FriendsSearchChrome
           :query.sync="query"
-          :count-label="countLabel"
-          :has-active-filters="hasActiveFilters"
+          :countLabel="countLabel"
+          :hasActiveFilters="hasActiveFilters"
           :refreshing="refreshing"
-          :refresh-disabled="loading || refreshing || actionsLocked"
+          :refreshDisabled="loading || refreshing || actionsLocked"
           @clear="clearFilters"
           @refresh="refresh"
         ></FriendsSearchChrome>
@@ -35,17 +36,17 @@
         </div>
         <FriendsListPanel
           v-else
-          :panel-mode="panelMode"
+          :panelMode="panelMode"
           :items="pageList"
-          :active-count="activeList.length"
-          :empty-label="emptyLabel"
+          :activeCount="activeList.length"
+          :emptyLabel="emptyLabel"
           :error="error"
           :refreshing="refreshing"
           :mutating="actionsLocked"
-          :broken-avatars="brokenAvatars"
+          :brokenAvatars="brokenAvatars"
           :page.sync="page"
-          :total-pages="totalPages"
-          :danger-title="actionLabel"
+          :totalPages="totalPages"
+          :dangerTitle="actionLabel"
           @clear-filters="clearFilters"
           @profile-click="onProfileClick"
           @avatar-error="onAvatarError"
@@ -57,12 +58,12 @@
 
     <RemoveDialog
       :open="Boolean(pendingAction)"
-      :friend-name="pendingActionName"
+      :friendName="pendingActionName"
       :submitting="mutating || mutationCooldownSec > 0"
-      :title-key="dialogTitleKey"
-      :body-key="dialogBodyKey"
-      :confirm-key="dialogConfirmKey"
-      :confirm-tone="dialogConfirmTone"
+      :titleKey="dialogTitleKey"
+      :bodyKey="dialogBodyKey"
+      :confirmKey="dialogConfirmKey"
+      :confirmTone="dialogConfirmTone"
       @cancel="pendingAction = null"
       @confirm="confirmAction"
     ></RemoveDialog>
@@ -247,7 +248,7 @@
       },
     },
     watch: {
-      botName: {
+      'botName': {
         immediate: true,
         handler() {
           this.resetView();
@@ -268,7 +269,7 @@
       filteredList() {
         if (this.page > this.totalPages) this.page = this.totalPages;
       },
-      '$route.query.view'() {
+      '$route.query.view': function syncFriendsView() {
         this.syncPanelFromRoute();
       },
     },

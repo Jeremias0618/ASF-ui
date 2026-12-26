@@ -91,9 +91,10 @@ async function resolveType(targetType) {
     case 'System.Collections.Generic.Dictionary':
     case 'System.Collections.Immutable.ImmutableDictionary':
       return { type: 'dictionary', key: await resolveType(subtypes[0]), value: await resolveType(subtypes[1]) };
-    case 'System.Nullable':
+    case 'System.Nullable': {
       const { type } = await resolveType(subtypes[0]);
       return { type, nullable: true };
+    }
     default: // Complex type
       return unwindType(targetType);
   }

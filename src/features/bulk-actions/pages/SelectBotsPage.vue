@@ -43,7 +43,7 @@
     <BulkJobBanner
       v-if="activeJob"
       :job="activeJob"
-      :show-resume="canResumeJob"
+      :showResume="canResumeJob"
       @resume="resumeJob"
     ></BulkJobBanner>
 
@@ -77,11 +77,12 @@
         </p>
 
         <BulkBotPicker
+          key="inventory-destination"
           mode="single"
           :value="destinationSelection"
           :bots="sortedBots"
           :aria-label="$t('bulk-actions-destination-label')"
-          :highlight-masters="true"
+          :highlightMasters="true"
           @input="onDestinationChange"
         ></BulkBotPicker>
 
@@ -122,10 +123,12 @@
         </div>
 
         <BulkBotPicker
+          key="inventory-sources"
           :value="selectedBots"
           :bots="sourceBots"
-          :disabled-names="destinationDisabled"
+          :disabledNames="destinationDisabled"
           :aria-label="$t('bulk-actions-bots-label')"
+          :emptyText="sourceEmptyText"
           @input="onSelectionChange"
         ></BulkBotPicker>
 
@@ -241,6 +244,11 @@
         if (!this.isInventory || !this.destinationBot) return this.sortedBots;
         return this.sortedBots.filter(bot => bot.name !== this.destinationBot);
       },
+      sourceEmptyText() {
+        if (!this.isInventory) return '';
+        if (!this.sourceBots.length) return this.$t('bulk-actions-sources-none');
+        return '';
+      },
       stepTitle() {
         if (this.isInventory && this.inventoryPhase === 'destination') {
           return this.$t('bulk-actions-destination-title');
@@ -299,11 +307,11 @@
           this.hydrateFromSession();
         },
       },
-      '$route.query.step'() {
+      '$route.query.step': function onInventoryStepQuery() {
         if (!this.isInventory) return;
         this.hydrateFromSession();
       },
-      sortedBots: {
+      'sortedBots': {
         immediate: true,
         handler(list) {
           if (!this.action) return;

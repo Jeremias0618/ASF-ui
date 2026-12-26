@@ -70,7 +70,7 @@
   import '../style/configuration.scss';
 
   export default {
-    name: 'Configuration',
+    name: 'ConfigurationView',
     metaInfo() {
       return {
         title: this.$t('configuration'),
@@ -92,7 +92,7 @@
       };
     },
     mounted() {
-      const section = this.$route.query.section;
+      const { section } = this.$route.query;
       if (section) this.$nextTick(() => this.scrollTo(section));
     },
     methods: {

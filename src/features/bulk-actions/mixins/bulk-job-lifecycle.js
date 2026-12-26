@@ -73,7 +73,7 @@ export default {
         this.runner.total = job.botNames?.length || this.runner.results.length;
         this.progressOpen = true;
         const summary = summarizeMutationResults(this.runner.results);
-        this.completedOk = summary.ok > 0 || summary.skipped > 0;
+        this.completedOk = summary.ok > 0 || summary.skipped > 0 || summary.partial > 0;
       }
     },
 
@@ -121,10 +121,10 @@ export default {
           labelForBot: opts.labelForBot,
           runForBot,
         });
-        const cancelled = this.runner.cancelled;
+        const { cancelled } = this.runner;
         finishBulkJob(cancelled ? 'cancelled' : 'done', this.runner.results);
         const summary = summarizeMutationResults(this.runner.results);
-        this.completedOk = summary.ok > 0 || summary.skipped > 0;
+        this.completedOk = summary.ok > 0 || summary.skipped > 0 || summary.partial > 0;
       } finally {
         this.busy = false;
         this._bulkResuming = false;

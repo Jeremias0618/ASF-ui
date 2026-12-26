@@ -1,5 +1,14 @@
 <template>
-  <div v-show="visible" class="bot-action" :class="[color ? `bot-action--${color}` : null]" @click="onClick">
+  <div
+    v-show="visible"
+    class="bot-action"
+    :class="[color ? `bot-action--${color}` : null]"
+    role="button"
+    tabindex="0"
+    :aria-label="label || undefined"
+    @click="onClick"
+    @keydown.enter.prevent="onClick"
+  >
     <span v-if="name" class="bot-action__label">{{ name }}</span>
     <FontAwesomeIcon v-if="icon" class="bot-action__icon" :icon="icon"></FontAwesomeIcon>
   </div>
@@ -14,6 +23,7 @@
       action: Function,
       condition: Function,
       color: String,
+      label: { type: String, default: '' },
     },
     computed: {
       visible() {

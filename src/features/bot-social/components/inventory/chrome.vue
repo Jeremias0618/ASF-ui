@@ -50,7 +50,7 @@
           compact
           aria-labelledby="inv-filter-type-label"
           :options="typeOptions"
-          :search-placeholder="$t('bot-social-inventory-filter-search-options')"
+          :searchPlaceholder="$t('bot-social-inventory-filter-search-options')"
           @input="$emit('update:kindFilter', $event)"
         ></AsfSelect>
       </div>
@@ -63,7 +63,7 @@
           compact
           aria-labelledby="inv-filter-game-label"
           :options="gameOptions"
-          :search-placeholder="$t('bot-social-inventory-filter-search-options')"
+          :searchPlaceholder="$t('bot-social-inventory-filter-search-options')"
           @input="$emit('update:gameFilter', $event)"
         ></AsfSelect>
       </div>
@@ -77,7 +77,7 @@
           aria-labelledby="inv-filter-status-label"
           :disabled="selectMode"
           :options="statusOptions"
-          :search-placeholder="$t('bot-social-inventory-filter-search-options')"
+          :searchPlaceholder="$t('bot-social-inventory-filter-search-options')"
           @input="$emit('update:statusFilter', $event)"
         ></AsfSelect>
       </div>

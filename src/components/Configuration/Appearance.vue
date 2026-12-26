@@ -3,11 +3,11 @@
     icon="palette"
     :title="$t('configuration-section-appearance')"
     :lead="$t('configuration-section-appearance-lead')"
-    title-id="config-appearance-title"
+    titleId="config-appearance-title"
   >
     <div class="config-split">
       <div class="config-block">
-        <p class="config-block__label" id="config-theme-mode-label">{{ $t('configuration-theme-mode') }}</p>
+        <p id="config-theme-mode-label" class="config-block__label">{{ $t('configuration-theme-mode') }}</p>
         <div class="config-mode" role="radiogroup" aria-labelledby="config-theme-mode-label">
           <button
             v-for="option in modeOptions"
@@ -29,7 +29,7 @@
       </div>
 
       <div class="config-block">
-        <p class="config-block__label" id="config-accent-label">{{ $t('sidebar-theme') }}</p>
+        <p id="config-accent-label" class="config-block__label">{{ $t('sidebar-theme') }}</p>
         <p class="config-block__help">{{ $t('sidebar-theme-help') }}</p>
         <div class="config-accents" role="listbox" aria-labelledby="config-accent-label">
           <button
@@ -65,9 +65,15 @@
       }),
       modeOptions() {
         return [
-          { id: 'light', icon: 'sun', titleKey: 'configuration-theme-light', descKey: 'configuration-theme-light-help' },
-          { id: 'dark', icon: 'moon', titleKey: 'configuration-theme-dark', descKey: 'configuration-theme-dark-help' },
-          { id: 'system', icon: 'laptop', titleKey: 'configuration-theme-system', descKey: 'configuration-theme-system-help' },
+          {
+            id: 'light', icon: 'sun', titleKey: 'configuration-theme-light', descKey: 'configuration-theme-light-help',
+          },
+          {
+            id: 'dark', icon: 'moon', titleKey: 'configuration-theme-dark', descKey: 'configuration-theme-dark-help',
+          },
+          {
+            id: 'system', icon: 'laptop', titleKey: 'configuration-theme-system', descKey: 'configuration-theme-system-help',
+          },
         ];
       },
     },

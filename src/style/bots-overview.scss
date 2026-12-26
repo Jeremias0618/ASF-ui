@@ -1,0 +1,201 @@
+.bots-overview {
+  container-name: bots;
+  container-type: inline-size;
+}
+
+.bots-kpi-block {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.bots-kpi-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+@container bots (min-width: 420px) {
+  .bots-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container bots (min-width: 760px) {
+  .bots-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container bots (min-width: 1180px) {
+  .bots-kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.bots-kpi {
+  align-items: flex-start;
+  background: var(--h2-shell, var(--color-background-light));
+  border: 1px solid var(--h2-border, var(--color-border));
+  border-radius: 13px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 15px;
+}
+
+.bots-kpi__icon {
+  align-items: center;
+  border-radius: 10px;
+  display: flex;
+  flex: 0 0 auto;
+  font-size: 1.15rem;
+  height: 2.55rem;
+  justify-content: center;
+  width: 2.55rem;
+}
+
+.bots-kpi.tone--brand .bots-kpi__icon {
+  background: var(--h2-brand-50, rgba(54, 127, 169, 0.12));
+  color: var(--h2-brand, var(--color-theme));
+}
+
+.bots-kpi.tone--cyan .bots-kpi__icon {
+  background: var(--h2-tone-cyan-bg, rgba(14, 116, 144, 0.11));
+  color: var(--h2-tone-cyan, #0e7490);
+}
+
+.bots-kpi.tone--green .bots-kpi__icon {
+  background: var(--h2-tone-green-bg, rgba(21, 128, 61, 0.11));
+  color: var(--h2-tone-green, #15803d);
+}
+
+.bots-kpi.tone--blue .bots-kpi__icon {
+  background: var(--h2-tone-blue-bg, rgba(29, 78, 216, 0.1));
+  color: var(--h2-tone-blue, #1d4ed8);
+}
+
+.bots-kpi.tone--amber .bots-kpi__icon {
+  background: var(--h2-tone-amber-bg, rgba(180, 83, 9, 0.12));
+  color: var(--h2-tone-amber, #b45309);
+}
+
+.bots-kpi.tone--purple .bots-kpi__icon {
+  background: var(--h2-tone-purple-bg, rgba(109, 40, 217, 0.1));
+  color: var(--h2-tone-purple, #6d28d9);
+}
+
+.bots-kpi__body {
+  min-width: 0;
+}
+
+.bots-kpi__label,
+.bots-kpi__meta,
+.bots-kpi__value {
+  margin: 0;
+}
+
+.bots-kpi__label {
+  color: var(--h2-muted, var(--color-text-disabled));
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bots-kpi__value {
+  color: var(--h2-ink, var(--color-text));
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bots-kpi__meta,
+.bots-kpi-note {
+  color: var(--h2-muted, var(--color-text-disabled));
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.bots-kpi-note {
+  margin: 0;
+}
+
+.bots-kpi-banner {
+  background: rgba(185, 28, 28, 0.1);
+  border: 1px solid rgba(185, 28, 28, 0.22);
+  border-radius: 10px;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+}
+
+.bots-kpi-banner.is-stale {
+  background: var(--h2-tone-amber-bg, rgba(180, 83, 9, 0.12));
+  border-color: rgba(180, 83, 9, 0.28);
+  color: var(--h2-tone-amber, #b45309);
+}
+
+.app--dark-mode .bots-kpi-banner {
+  color: #fca5a5;
+}
+
+.app--dark-mode .bots-kpi-banner.is-stale {
+  color: #fcd34d;
+}
+
+.bot-activity-badge {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.22rem 0.55rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bot-activity-badge.is-farming {
+  background: var(--h2-tone-green-bg, rgba(21, 128, 61, 0.11));
+  color: var(--h2-tone-green, #15803d);
+}
+
+.bot-activity-badge.is-idle {
+  background: var(--h2-tone-purple-bg, rgba(109, 40, 217, 0.1));
+  color: var(--h2-tone-purple, #6d28d9);
+}
+
+.bot-activity-badge.is-paused,
+.bot-activity-badge.is-attention {
+  background: var(--h2-tone-amber-bg, rgba(180, 83, 9, 0.12));
+  color: var(--h2-tone-amber, #b45309);
+}
+
+.bot-activity-badge.is-blocked {
+  background: rgba(194, 65, 12, 0.12);
+  color: #c2410c;
+}
+
+.bot-activity-badge.is-inactive,
+.bot-activity-badge.is-offline,
+.bot-activity-badge.is-disabled,
+.bot-activity-badge.is-unknown {
+  background: var(--h2-tone-slate-bg, rgba(71, 84, 103, 0.1));
+  color: var(--h2-tone-slate, #475467);
+}
+
+.bot-activity-badge.is-online {
+  background: var(--h2-tone-cyan-bg, rgba(14, 116, 144, 0.11));
+  color: var(--h2-tone-cyan, #0e7490);
+}
+
+.app--dark-mode .bot-activity-badge.is-blocked {
+  background: rgba(251, 146, 60, 0.16);
+  color: #fdba74;
+}

@@ -4,9 +4,10 @@
       <FontAwesomeIcon :icon="icon"></FontAwesomeIcon>
     </div>
 
-    <p class="farming-info__value">
-      {{ value }}
-    </p>
+    <div class="farming-info__body">
+      <p v-if="title" class="farming-info__title">{{ title }}</p>
+      <p class="farming-info__value">{{ value }}</p>
+    </div>
   </div>
 </template>
 
@@ -37,12 +38,26 @@
     padding: 0 0.1em 0 0.5em;
   }
 
+  .farming-info__body {
+    min-width: 0;
+    padding: 5px;
+  }
+
+  .farming-info__title {
+    color: var(--color-text-disabled);
+    font-size: 0.72rem;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
   .farming-info__value {
     font-size: 1.2em;
     font-weight: 600;
     margin: 0;
     overflow: hidden;
-    padding: 5px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

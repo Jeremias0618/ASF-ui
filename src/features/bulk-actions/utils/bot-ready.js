@@ -9,7 +9,7 @@ import { BotStatus } from '../../../models/Bot';
 export function isBotReadyForBulk(bot) {
   if (!bot) return false;
   if (bot.isConnected === true) return true;
-  const status = bot.status;
+  const { status } = bot;
   return status === BotStatus.ONLINE || status === BotStatus.FARMING;
 }
 

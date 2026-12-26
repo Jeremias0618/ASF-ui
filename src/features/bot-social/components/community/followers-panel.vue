@@ -1,51 +1,29 @@
 <template>
-  <section class="community-hub__compose" :aria-label="$t('bot-social-community-followers-title')">
-    <div class="community-hub__compose-panel">
-      <header class="community-hub__compose-header">
-        <p class="community-hub__compose-eyebrow">{{ $t('bot-social-community-mode-followers') }}</p>
-        <h3 class="community-hub__compose-title">{{ $t('bot-social-community-followers-title') }}</h3>
-        <p class="community-hub__compose-lead">{{ $t('bot-social-community-followers-lead') }}</p>
-      </header>
-
-      <form class="community-hub__compose-form" @submit.prevent="onFollow">
-        <label class="community-hub__field-label" for="community-follow-target">
-          {{ $t('bot-social-community-followers-target-label') }}
-        </label>
-        <div class="community-hub__compose-combo">
-          <input
-            id="community-follow-target"
-            v-model.trim="followTarget"
-            class="community-hub__compose-input"
-            type="text"
-            :placeholder="$t('bot-social-community-followers-placeholder')"
-            :disabled="submitLocked"
-            autocomplete="off"
-            spellcheck="false"
-          >
-          <button
-            type="submit"
-            class="community-hub__compose-submit"
-            :disabled="!followTarget || submitLocked"
-          >
-            <FontAwesomeIcon v-if="mutating" icon="spinner" spin aria-hidden="true"></FontAwesomeIcon>
-            <span v-else-if="cooldownSeconds > 0">
-              {{ $t('bot-social-community-submit-cooldown', { s: cooldownSeconds }) }}
-            </span>
-            <span v-else>{{ $t('bot-social-community-followers-submit') }}</span>
-          </button>
-        </div>
-      </form>
-
-      <div class="community-hub__compose-help" :aria-label="$t('bot-social-community-followers-formats')">
-        <p class="community-hub__compose-help-title">{{ $t('bot-social-community-followers-formats') }}</p>
-        <ul class="community-hub__compose-examples">
-          <li><code>{{ $t('bot-social-friends-send-example-vanity') }}</code></li>
-          <li><code>{{ $t('bot-social-friends-send-example-profiles') }}</code></li>
-          <li><code>{{ $t('bot-social-friends-send-example-steamid') }}</code></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <SocialComposeForm
+    :eyebrow="$t('bot-social-community-mode-followers')"
+    :title="$t('bot-social-community-followers-title')"
+    :lead="$t('bot-social-community-followers-lead')"
+    :accountLabel="$t('social-compose-account', { bot: botName })"
+    :fieldLabel="$t('bot-social-community-followers-target-label')"
+    inputId="community-follow-target"
+    :value="followTarget"
+    :placeholder="$t('bot-social-community-followers-placeholder')"
+    :disabled="submitLocked"
+    :submitDisabled="!followTarget || submitLocked"
+    :busy="mutating"
+    :examplesLabel="$t('bot-social-community-followers-formats')"
+    :examples="examples"
+    @input="followTarget = $event"
+    @submit="onFollow"
+  >
+    <template #submit>
+      <FontAwesomeIcon v-if="mutating" icon="spinner" spin aria-hidden="true"></FontAwesomeIcon>
+      <span v-else-if="cooldownSeconds > 0">
+        {{ $t('bot-social-community-submit-cooldown', { s: cooldownSeconds }) }}
+      </span>
+      <span v-else>{{ $t('bot-social-community-followers-submit') }}</span>
+    </template>
+  </SocialComposeForm>
 </template>
 
 <script>
@@ -53,12 +31,14 @@
   import { createSubmitCooldownMixin } from '../../mixins/submit-cooldown';
   import { firstMutationResult, mutationSucceeded } from '../../utils/mutation-result';
   import { normalizeFriendTarget } from '../../utils/friend-target';
+  import SocialComposeForm from '../social-compose-form.vue';
 
   /** UI ≥ FollowersWriteLimiter (3s). */
   const SUBMIT_COOLDOWN_MS = 5000;
 
   export default {
     name: 'BotSocialCommunityFollowersPanel',
+    components: { SocialComposeForm },
     mixins: [createSubmitCooldownMixin(SUBMIT_COOLDOWN_MS)],
     props: {
       botName: { type: String, required: true },
@@ -68,6 +48,15 @@
         followTarget: '',
         mutating: false,
       };
+    },
+    computed: {
+      examples() {
+        return [
+          this.$t('bot-social-friends-send-example-vanity'),
+          this.$t('bot-social-friends-send-example-profiles'),
+          this.$t('bot-social-friends-send-example-steamid'),
+        ];
+      },
     },
     watch: {
       botName() {

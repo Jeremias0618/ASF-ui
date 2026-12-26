@@ -3,7 +3,7 @@
     icon="language"
     :title="$t('configuration-section-language')"
     :lead="$t('configuration-section-language-lead')"
-    title-id="config-language-title"
+    titleId="config-language-title"
   >
     <div
       class="config-locale-select"
@@ -75,7 +75,7 @@
             class="config-locale-select__option"
             :class="{
               'is-active': option.locale === currentLocale,
-              'is-highlighted': index === highlightIndex,
+              'is-highlighted': index === highlightIndex
             }"
             role="option"
             :aria-selected="option.locale === currentLocale ? 'true' : 'false'"

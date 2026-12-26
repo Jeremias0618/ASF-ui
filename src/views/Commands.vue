@@ -40,19 +40,19 @@
             :aria-controls="botPickerListId"
             :aria-activedescendant="botPickerActiveId"
             @input="onCommandInput"
-            @keydown="onTerminalKeydown"
-            @keydown.ctrl.65.prevent="jumpToStart"
-            @keydown.ctrl.75.prevent="removeAfterCursor"
-            @keydown.ctrl.76.prevent="clearTerminal"
-            @keydown.ctrl.85.prevent="deleteBeforeCursorAndJumpToStart"
+            @keydown.exact="onTerminalKeydown"
+            @keydown.ctrl.exact.65.prevent="jumpToStart"
+            @keydown.ctrl.exact.75.prevent="removeAfterCursor"
+            @keydown.ctrl.exact.76.prevent="clearTerminal"
+            @keydown.ctrl.exact.85.prevent="deleteBeforeCursorAndJumpToStart"
           >
           <input v-model="autocompleteSuggestion" type="text" spellcheck="false" class="terminal__input terminal__input--autocomplete" tabindex="-1" aria-hidden="true">
 
           <CommandsBotPicker
             :visible="botPickerVisible"
             :options="botPickerOptions"
-            :active-index="botHighlightIndex"
-            :list-id="botPickerListId"
+            :activeIndex="botHighlightIndex"
+            :listId="botPickerListId"
             @highlight="botHighlightIndex = $event"
           ></CommandsBotPicker>
         </div>
@@ -122,7 +122,7 @@
   }
 
   export default {
-    name: 'Commands',
+    name: 'CommandsView',
     components: { CommandsHelpModal, CommandsBotPicker },
     metaInfo() {
       return {
@@ -174,7 +174,7 @@
         const seen = new Set();
         const catalog = [];
 
-        const pushUnique = (entry) => {
+        const pushUnique = entry => {
           const key = getCommandBaseName(entry.command).toLowerCase();
           if (!key || seen.has(key)) return;
           seen.add(key);
@@ -198,10 +198,18 @@
           }));
 
         [
-          { command: 'oa', description: this.$t('terminal-command-oa'), access: '', source: 'alias' },
-          { command: 'sa', description: this.$t('terminal-command-sa'), access: '', source: 'alias' },
-          { command: 'r', description: this.$t('terminal-command-r'), access: '', source: 'alias' },
-          { command: 'r^', description: this.$t('terminal-command-r-mode'), access: '', source: 'alias' },
+          {
+            command: 'oa', description: this.$t('terminal-command-oa'), access: '', source: 'alias',
+          },
+          {
+            command: 'sa', description: this.$t('terminal-command-sa'), access: '', source: 'alias',
+          },
+          {
+            command: 'r', description: this.$t('terminal-command-r'), access: '', source: 'alias',
+          },
+          {
+            command: 'r^', description: this.$t('terminal-command-r-mode'), access: '', source: 'alias',
+          },
         ].forEach(pushUnique);
 
         return catalog;
@@ -358,7 +366,7 @@
         if (hasFollowUpParams) {
           const matchedBot = [...this.bots.map(bot => bot.name), ...BOT_GROUPS]
             .sort((a, b) => b.length - a.length)
-            .find((name) => {
+            .find(name => {
               const lower = name.toLowerCase();
               return rest.toLowerCase() === lower || rest.toLowerCase().startsWith(`${lower} `);
             });

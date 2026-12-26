@@ -14,13 +14,13 @@
         <GamesBrowseToolbar
           :query.sync="query"
           :busy="loading || mutating"
-          :show-refresh="false"
-          :show-filters="false"
+          :showRefresh="false"
+          :showFilters="false"
         >
           <template #count>
             {{ $t('bot-social-wishlist-showing', {
               shown: visibleItems.length,
-              total: filteredItems.length,
+              total: filteredItems.length
             }) }}
           </template>
         </GamesBrowseToolbar>
@@ -92,7 +92,7 @@
             class="bot-social-games"
             :class="[
               `bot-social-games--${browseVariant}`,
-              { 'is-refreshing': loading || mutating },
+              { 'is-refreshing': loading || mutating }
             ]"
           >
             <div
@@ -122,7 +122,7 @@
               {{ $t('bot-social-games-show-more', {
                 n: Math.min(RENDER_CHUNK, filteredItems.length - visibleItems.length),
                 shown: visibleItems.length,
-                total: filteredItems.length,
+                total: filteredItems.length
               }) }}
             </button>
           </div>
@@ -164,8 +164,8 @@
 
   export default {
     name: 'BotSocialWishlistTab',
-    mixins: [createSubmitCooldownMixin(MUTATION_COOLDOWN_MS)],
     components: { CoverTile, PluginMissing, GamesBrowseToolbar },
+    mixins: [createSubmitCooldownMixin(MUTATION_COOLDOWN_MS)],
     props: {
       botName: { type: String, required: true },
       pluginMissing: { type: Boolean, default: false },
@@ -205,7 +205,7 @@
         const q = this.query.trim().toLowerCase();
         let list = this.items;
         if (q) {
-          list = list.filter((item) => {
+          list = list.filter(item => {
             const name = String(item.name || '').toLowerCase();
             const id = String(item.appId || '');
             return name.includes(q) || id.includes(q);
@@ -230,7 +230,7 @@
       },
     },
     watch: {
-      botName: {
+      'botName': {
         immediate: true,
         handler() {
           this.query = '';
@@ -245,7 +245,7 @@
       filteredItems() {
         this.renderCount = Math.min(INITIAL_RENDER, this.filteredItems.length || INITIAL_RENDER);
       },
-      '$route.query.view'() {
+      '$route.query.view': function onWishlistViewQuery() {
         this.syncPanelFromRoute();
       },
     },

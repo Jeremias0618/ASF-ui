@@ -19,6 +19,7 @@
         :kicker="$t('credits-asf-kicker')"
         title="ArchiSteamFarm"
         :body="$t('credits-asf-body')"
+        :version="asfVersionLabel"
         :links="asfLinks"
       ></CreditsResource>
 
@@ -33,6 +34,7 @@
           :kicker="$t('credits-plugin-kicker')"
           title="ASFBotSocial"
           :body="$t('credits-plugin-body')"
+          :version="pluginVersionLabel"
           :links="pluginLinks"
         ></CreditsResource>
       </div>
@@ -43,8 +45,10 @@
 </template>
 
 <script>
+  import { mapGetters } from 'vuex';
   import CreditsLineage from '../components/lineage.vue';
   import CreditsResource from '../components/resource.vue';
+  import { getBotSocialPluginInfo } from '../../bot-social/plugin-gate/detect';
   import {
     ASF_CORE_ORG_URL,
     ASF_CORE_URL,
@@ -72,9 +76,19 @@
         authorUrl: AUTHOR_URL,
         originAvatarUrl: ORIGIN_AVATAR_URL,
         forkAvatarUrl: FORK_AVATAR_URL,
+        pluginVersion: '',
       };
     },
     computed: {
+      ...mapGetters({
+        version: 'asf/version',
+      }),
+      asfVersionLabel() {
+        return this.version ? this.$t('credits-version', { version: this.version }) : '';
+      },
+      pluginVersionLabel() {
+        return this.pluginVersion ? this.$t('credits-version', { version: this.pluginVersion }) : '';
+      },
       asfLinks() {
         return [
           { href: ASF_CORE_URL, icon: ['fab', 'github'], label: this.$t('credits-open-repo') },
@@ -93,6 +107,14 @@
           { href: PLUGIN_CLI_URL, icon: 'laptop', label: this.$t('credits-open-plugin-cli') },
         ];
       },
+    },
+    async created() {
+      try {
+        const info = await getBotSocialPluginInfo();
+        this.pluginVersion = (info && info.loaded && info.version) || '';
+      } catch {
+        this.pluginVersion = '';
+      }
     },
   };
 </script>

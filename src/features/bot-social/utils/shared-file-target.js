@@ -9,3 +9,5 @@ export function isLikelySharedFileUrl(raw) {
   if (/^\d{6,}$/.test(value)) return true;
   return false;
 }
+
+export default isLikelySharedFileUrl;

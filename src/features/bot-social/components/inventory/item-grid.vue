@@ -19,7 +19,7 @@
             :class="{
               'is-selected': selectedId === item.id,
               'is-checked': isChecked(item.id),
-              'is-locked': selectMode && !item.tradable,
+              'is-locked': selectMode && !item.tradable
             }"
             :aria-selected="selectedId === item.id ? 'true' : 'false'"
             :title="item.tradable ? item.name : `${item.name} (${$t('bot-social-inventory-not-tradable')})`"

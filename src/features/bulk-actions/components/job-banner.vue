@@ -5,7 +5,7 @@
       {{ $t('bulk-actions-job-active-body', {
         action: actionLabel,
         current: progressCurrent,
-        total: progressTotal,
+        total: progressTotal
       }) }}
     </p>
     <div class="bulk-actions__banner-actions">

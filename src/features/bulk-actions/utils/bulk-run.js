@@ -12,7 +12,7 @@ import {
   patchBulkJob,
   readBulkJob,
   tryStartBulkJob,
-} from '../utils/bulk-job-session';
+} from './bulk-job-session';
 
 /**
  * @param {string} actionSlug

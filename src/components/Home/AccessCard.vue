@@ -1,18 +1,14 @@
 <template>
-  <router-link
-    class="home2-access"
-    :class="{ 'is-featured': featured }"
-    :to="to"
-  >
+  <router-link class="home2-access" :to="to">
     <span class="home2-access__icon" aria-hidden="true">
-      <FontAwesomeIcon :icon="icon"></FontAwesomeIcon>
+      <FontAwesomeIcon :icon="icon" fixedWidth></FontAwesomeIcon>
     </span>
     <span class="home2-access__copy">
       <span class="home2-access__title">{{ title }}</span>
       <span class="home2-access__hint">{{ hint }}</span>
     </span>
     <span class="home2-access__chevron" aria-hidden="true">
-      <FontAwesomeIcon icon="chevron-right"></FontAwesomeIcon>
+      <FontAwesomeIcon icon="chevron-right" fixedWidth></FontAwesomeIcon>
     </span>
   </router-link>
 </template>
@@ -37,94 +33,125 @@
         type: String,
         required: true,
       },
-      featured: {
-        type: Boolean,
-        default: false,
-      },
     },
   };
 </script>
 
 <style lang="scss">
   .home2-access {
-    align-items: center;
+    align-items: flex-start;
     background: var(--h2-surface);
     border: 1px solid var(--h2-border);
-    border-radius: 0.85rem;
+    border-radius: 12px;
+    box-sizing: border-box;
     color: inherit;
     display: grid;
-    gap: 0.75rem;
-    grid-template-columns: auto 1fr auto;
-    min-height: 4.25rem;
-    padding: 0.85rem 1rem;
+    gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    height: 100%;
+    min-height: 76px;
+    padding: 14px 15px;
     text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 
-    &:hover,
-    &:focus-visible {
-      border-color: var(--h2-brand);
-      outline: none;
+    &:hover {
+      background: color-mix(in srgb, var(--h2-soft) 55%, var(--h2-surface));
+      border-color: color-mix(in srgb, var(--h2-brand) 55%, var(--h2-border));
       transform: translateY(-1px);
+
+      .home2-access__chevron {
+        color: var(--h2-brand-600);
+        transform: translateX(2px);
+      }
     }
 
-    &.is-featured {
-      background: rgba(9, 104, 229, 0.06);
-      border-color: rgba(9, 104, 229, 0.28);
+    &:focus-visible {
+      border-color: var(--h2-brand);
+      outline: 2px solid var(--h2-brand);
+      outline-offset: 2px;
+    }
 
-      .home2-access__icon {
-        background: var(--h2-brand-600);
-        color: #fff;
-      }
+    &:active {
+      transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
 
-      &:hover,
-      &:focus-visible {
+      &:hover {
         transform: none;
+
+        .home2-access__chevron {
+          transform: none;
+        }
       }
     }
   }
 
   .home2-access__icon {
     align-items: center;
-    background: var(--h2-soft);
-    border-radius: 0.7rem;
+    background: var(--h2-brand-50);
+    border-radius: 10px;
     color: var(--h2-brand-600);
     display: inline-flex;
     flex-shrink: 0;
-    font-size: 0.95rem;
-    height: 2.35rem;
+    font-size: 16px;
+    height: 40px;
     justify-content: center;
-    width: 2.35rem;
+    margin-top: 1px;
+    width: 40px;
   }
 
   .home2-access__copy {
-    display: grid;
-    gap: 0.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
     min-width: 0;
   }
 
   .home2-access__title {
-    font-size: 0.9rem;
+    color: var(--h2-ink);
+    display: -webkit-box;
+    font-size: 14px;
     font-weight: 650;
+    line-height: 1.3;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    word-break: break-word;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .home2-access__hint {
-    color: var(--h2-muted);
-    font-size: 0.75rem;
-    line-height: 1.35;
+    color: var(--h2-muted-2);
+    display: -webkit-box;
+    font-size: var(--dash-secondary, 12.5px);
+    line-height: 1.4;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  @container dashboard (min-width: 1850px) {
+    .home2-access {
+      min-height: 82px;
+      padding: 15px 16px;
+    }
+
+    .home2-access__icon {
+      font-size: 17px;
+      height: 44px;
+      width: 44px;
+    }
+
+    .home2-access__title {
+      font-size: 15px;
+    }
   }
 
   .home2-access__chevron {
+    align-self: center;
     color: var(--h2-muted);
-    font-size: 0.7rem;
+    font-size: 11px;
+    transition: transform 0.16s ease, color 0.16s ease;
   }
 </style>

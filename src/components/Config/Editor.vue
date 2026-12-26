@@ -40,6 +40,8 @@
   import InputUnknown from './Fields/InputUnknown.vue';
   import ConfigCategory from './Category.vue';
   import InputSelect from './Fields/InputSelect.vue';
+  import InputIdleGames from './Fields/InputIdleGames.vue';
+  import InputMachineName from './Fields/InputMachineName.vue';
 
   export default {
     name: 'ConfigEditor',
@@ -96,6 +98,9 @@
     },
     methods: {
       componentFromField(field) {
+        if (field.param === 'GamesPlayedWhileIdle') return InputIdleGames;
+        if (field.param === 'MachineName') return InputMachineName;
+
         switch (field.type) {
           case 'string':
           case 'uint64':
@@ -130,6 +135,10 @@
         if (defaultCheck) {
           // eslint-disable-next-line vue/no-mutating-props
           delete this.model[field];
+        } else if (field === 'GamesPlayedWhileIdle') {
+          // Keep the user-defined idle order. Steam display order is not guaranteed.
+          // eslint-disable-next-line vue/no-mutating-props
+          this.model[field] = Array.isArray(value) ? [...value] : value;
         } else if (this.model[field] && this.model[field].constructor === Array && !['dictionary', 'list'].includes(fieldSchema.type)) {
           // eslint-disable-next-line vue/no-mutating-props
           this.model[field] = value.sort((a, b) => a - b);

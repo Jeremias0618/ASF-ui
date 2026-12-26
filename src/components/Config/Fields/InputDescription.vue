@@ -6,7 +6,7 @@
       class="form-item__description"
       :class="{
         'is-wide': hasWikiTable,
-        'is-simple-table': hasSimpleTable,
+        'is-simple-table': hasSimpleTable
       }"
       :style="panelStyle"
       role="dialog"
@@ -82,7 +82,7 @@
       },
       positionPanel() {
         const anchor = this.findAnchor();
-        const panel = this.$refs.panel;
+        const { panel } = this.$refs;
         if (!anchor || !panel) return;
 
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;

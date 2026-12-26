@@ -23,7 +23,7 @@
           :disabled="submitting || !targetOptions.length"
           :options="targetOptions"
           :placeholder="$t('bot-social-inventory-transfer-target-placeholder')"
-          :search-placeholder="$t('bot-social-inventory-filter-search-options')"
+          :searchPlaceholder="$t('bot-social-inventory-filter-search-options')"
         ></AsfSelect>
       </div>
 

@@ -10,6 +10,7 @@
   import AsfFarmingInfo from '../components/ASF/FarmingInfo.vue';
   import AsfBots from '../components/ASF/Bots.vue';
   import AsfBotsFilter from '../components/ASF/BotsFilter.vue';
+  import '../style/bots-overview.scss';
 
   export default {
     name: 'BotsOverview',
@@ -26,8 +27,10 @@
   .bots-overview {
     display: grid;
     grid-gap: 1rem;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: min-content min-content;
+    min-width: 0;
+    width: 100%;
   }
 
   .home2-page-body {

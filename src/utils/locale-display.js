@@ -146,11 +146,9 @@ export function describeLocale(locale, uiLocale = 'en-US') {
     ? special.name
     : (displayName('language', languageCode, [locale, languageCode, 'en']) || name);
 
-  const region = special
-    ? special.region
-    : (regionCode
-      ? (displayName('region', regionCode, [uiLocale, locale, 'en']) || regionCode)
-      : languageCode);
+  let region = languageCode;
+  if (special) region = special.region;
+  else if (regionCode) region = displayName('region', regionCode, [uiLocale, locale, 'en']) || regionCode;
 
   const englishName = special
     ? special.name

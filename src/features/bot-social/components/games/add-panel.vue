@@ -1,33 +1,33 @@
 <template>
   <section class="games-add" :aria-label="$t('bot-social-games-add-title')">
     <div class="bot-social-games__chrome">
-    <header class="games-add__header">
-      <p class="games-add__eyebrow">{{ $t('bot-social-games-view-add') }}</p>
-      <h3 class="games-add__title">{{ $t('bot-social-games-add-title') }}</h3>
-      <p class="games-add__lead">{{ $t('bot-social-games-add-lead') }}</p>
-    </header>
+      <header class="games-add__header">
+        <p class="games-add__eyebrow">{{ $t('bot-social-games-view-add') }}</p>
+        <h3 class="games-add__title">{{ $t('bot-social-games-add-title') }}</h3>
+        <p class="games-add__lead">{{ $t('bot-social-games-add-lead') }}</p>
+      </header>
 
-    <form class="games-add__form" @submit.prevent="runSearch(true)">
-      <label class="games-add__searchbox" for="games-add-query">
-        <FontAwesomeIcon class="games-add__search-icon" icon="search" aria-hidden="true"></FontAwesomeIcon>
-        <input
-          id="games-add-query"
-          v-model="query"
-          class="games-add__input"
-          type="search"
-          autocomplete="off"
-          spellcheck="false"
-          :placeholder="$t('bot-social-games-add-placeholder')"
-          :disabled="searching"
-          @input="onQueryInput"
-        >
-      </label>
-      <button type="submit" class="games-add__submit" :disabled="!canSearch || searching">
-        <FontAwesomeIcon v-if="searching" icon="spinner" spin></FontAwesomeIcon>
-        <FontAwesomeIcon v-else icon="search" aria-hidden="true"></FontAwesomeIcon>
-        <span class="games-add__submit-label">{{ $t('bot-social-games-add-search') }}</span>
-      </button>
-    </form>
+      <form class="games-add__form" @submit.prevent="runSearch(true)">
+        <label class="games-add__searchbox" for="games-add-query">
+          <FontAwesomeIcon class="games-add__search-icon" icon="search" aria-hidden="true"></FontAwesomeIcon>
+          <input
+            id="games-add-query"
+            v-model="query"
+            class="games-add__input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            :placeholder="$t('bot-social-games-add-placeholder')"
+            :disabled="searching"
+            @input="onQueryInput"
+          >
+        </label>
+        <button type="submit" class="games-add__submit" :disabled="!canSearch || searching">
+          <FontAwesomeIcon v-if="searching" icon="spinner" spin></FontAwesomeIcon>
+          <FontAwesomeIcon v-else icon="search" aria-hidden="true"></FontAwesomeIcon>
+          <span class="games-add__submit-label">{{ $t('bot-social-games-add-search') }}</span>
+        </button>
+      </form>
     </div>
 
     <p v-if="error" class="bot-social__inline-error">{{ error }}</p>
@@ -106,8 +106,8 @@
 
   export default {
     name: 'BotSocialGamesAddPanel',
-    mixins: [createSubmitCooldownMixin(ADD_COOLDOWN_MS)],
     components: { CoverImage },
+    mixins: [createSubmitCooldownMixin(ADD_COOLDOWN_MS)],
     props: {
       botName: { type: String, required: true },
     },

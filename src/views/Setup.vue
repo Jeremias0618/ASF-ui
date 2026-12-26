@@ -75,7 +75,7 @@
   import waitForRestart from '../utils/waitForRestart';
 
   export default {
-    name: 'Setup',
+    name: 'SetupView',
     metaInfo() {
       return {
         title: this.$t('setup'),

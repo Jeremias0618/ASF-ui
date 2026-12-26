@@ -133,10 +133,10 @@
 
     <CancelDialog
       :open="Boolean(pendingCancel)"
-      :partner-name="pendingCancel?.partnerName || ''"
-      :trade-offer-id="pendingCancel?.tradeOfferId || ''"
+      :partnerName="pendingCancel?.partnerName || ''"
+      :tradeOfferId="pendingCancel?.tradeOfferId || ''"
       :direction="pendingCancel?.direction || 'sent'"
-      :waiting-for="pendingCancel?.waitingFor || ''"
+      :waitingFor="pendingCancel?.waitingFor || ''"
       :submitting="mutating"
       @cancel="pendingCancel = null"
       @confirm="confirmCancel"

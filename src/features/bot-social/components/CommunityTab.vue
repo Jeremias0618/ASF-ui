@@ -12,31 +12,31 @@
 
       <GroupsPanel
         v-if="panelMode === 'groups'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></GroupsPanel>
 
       <FollowersPanel
         v-else-if="panelMode === 'followers'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></FollowersPanel>
 
       <CuratorsPanel
         v-else-if="panelMode === 'curators'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></CuratorsPanel>
 
       <ReviewsPanel
         v-else-if="panelMode === 'reviews'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></ReviewsPanel>
 
       <SharedPanel
         v-else-if="panelMode === 'shared'"
-        :bot-name="botName"
+        :botName="botName"
         @plugin-missing="$emit('plugin-missing')"
       ></SharedPanel>
 
@@ -133,7 +133,6 @@
 
   export default {
     name: 'BotSocialCommunityTab',
-    mixins: [createSubmitCooldownMixin(REFRESH_COOLDOWN_MS)],
     components: {
       CuratorsPanel,
       FollowersPanel,
@@ -142,6 +141,7 @@
       SharedPanel,
       PluginMissing,
     },
+    mixins: [createSubmitCooldownMixin(REFRESH_COOLDOWN_MS)],
     props: {
       botName: { type: String, required: true },
       pluginMissing: { type: Boolean, default: false },
@@ -174,7 +174,7 @@
         return this.$store.getters['bots/bot'](this.botName);
       },
       accountRows() {
-        const bot = this.bot;
+        const { bot } = this;
         if (!bot) return [];
         return [
           {
@@ -208,7 +208,7 @@
         ];
       },
       economyRows() {
-        const bot = this.bot;
+        const { bot } = this;
         if (!bot) return [];
         const points = this.steamPoints;
         const pointsLabel = points == null
@@ -239,7 +239,7 @@
       },
     },
     watch: {
-      botName: {
+      'botName': {
         immediate: true,
         handler() {
           this.syncPanelFromRoute();
@@ -258,7 +258,7 @@
       panelMode(mode) {
         if (mode === 'account' && !this.pluginMissing) this.bootstrapPoints();
       },
-      '$route.query.view'() {
+      '$route.query.view': function onCommunityViewQuery() {
         this.syncPanelFromRoute();
       },
     },

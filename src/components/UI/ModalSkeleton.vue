@@ -35,7 +35,7 @@
               class="asf-modal-skeleton__control"
               :class="{
                 'asf-modal-skeleton__control--narrow': row.narrow,
-                'asf-modal-skeleton__control--toggle': row.toggle,
+                'asf-modal-skeleton__control--toggle': row.toggle
               }"
               :variant="row.toggle ? 'pill' : 'input'"
               :height="row.toggle ? '2rem' : undefined"

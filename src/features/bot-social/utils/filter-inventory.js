@@ -36,6 +36,7 @@ export function filterInventoryItems(items, filters = {}) {
     return String(item.name || '').toLowerCase().includes(query)
       || (item.type && String(item.type).toLowerCase().includes(query))
       || (item.gameName && String(item.gameName).toLowerCase().includes(query))
+      || String(item.gameAppId || '').includes(query)
       || String(item.classId || '').includes(query)
       || (item.tags || []).some(tag => String(tag.name || '').toLowerCase().includes(query));
   });

@@ -42,7 +42,7 @@
     </div>
 
     <p v-if="!filteredBots.length" class="bulk-actions__empty">
-      {{ $t('bulk-actions-bots-filter-empty') }}
+      {{ emptyMessage }}
     </p>
 
     <div
@@ -63,8 +63,8 @@
           {
             'is-selected': isSelected(bot.name),
             'is-disabled': isDisabled(bot.name),
-            'is-master': isMasterBot(bot),
-          },
+            'is-master': isMasterBot(bot)
+          }
         ]"
         :style="{ '--tile-delay': `${index * 40}ms` }"
         :aria-selected="isSelected(bot.name) ? 'true' : 'false'"
@@ -112,6 +112,7 @@
       disabledNames: { type: Array, default: () => [] },
       /** When true, highlight bots that hold Master SteamIDs. */
       highlightMasters: { type: Boolean, default: false },
+      emptyText: { type: String, default: '' },
     },
     data() {
       return { query: '' };
@@ -132,6 +133,10 @@
           const raw = String(bot.name || '').toLowerCase();
           return name.includes(q) || raw.includes(q);
         });
+      },
+      emptyMessage() {
+        if (this.query) return this.$t('bulk-actions-bots-filter-empty');
+        return this.emptyText || this.$t('bulk-actions-bots-none-eligible');
       },
       selectedPercent() {
         if (this.isSingle) return this.value.length ? 100 : 0;

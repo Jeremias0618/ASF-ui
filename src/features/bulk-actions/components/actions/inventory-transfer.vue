@@ -1,9 +1,9 @@
-﻿<template>
+<template>
   <section class="bulk-actions-setup-panel bulk-actions-setup-panel--inventory" :aria-label="title">
     <BulkJobBanner
       v-if="jobBlocked && blockedJob"
       :job="blockedJob"
-      :show-resume="false"
+      :showResume="false"
     ></BulkJobBanner>
 
     <div class="bulk-actions-setup-panel__body">
@@ -30,35 +30,47 @@
 
       <div class="bulk-actions__inv-filters" role="group" :aria-label="$t('bulk-action-inventory-filters')">
         <label class="bulk-actions-field bulk-actions-field--compact">
-          <span class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-bot') }}</span>
-          <select v-model="botFilter" class="bulk-actions-field__control">
-            <option value="">{{ $t('bulk-action-inventory-filter-bot-all') }}</option>
-            <option v-for="name in botNamesWithItems" :key="name" :value="name">{{ name }}</option>
-          </select>
+          <span id="bulk-inv-filter-bot" class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-bot') }}</span>
+          <AsfSelect
+            v-model="botFilter"
+            compact
+            searchable
+            :options="botFilterOptions"
+            :placeholder="$t('bulk-action-inventory-filter-bot-all')"
+            ariaLabelledby="bulk-inv-filter-bot"
+          ></AsfSelect>
         </label>
         <label class="bulk-actions-field bulk-actions-field--compact">
-          <span class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-kind') }}</span>
-          <select v-model="kindFilter" class="bulk-actions-field__control">
-            <option value="all">{{ $t('bot-social-inventory-filter-all') }}</option>
-            <option v-for="kind in kindOptions" :key="kind" :value="kind">
-              {{ kindLabel(kind) }}
-            </option>
-          </select>
+          <span id="bulk-inv-filter-kind" class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-kind') }}</span>
+          <AsfSelect
+            v-model="kindFilter"
+            compact
+            :searchable="kindOptions.length > 6"
+            :options="kindFilterOptions"
+            :placeholder="$t('bot-social-inventory-filter-all')"
+            ariaLabelledby="bulk-inv-filter-kind"
+          ></AsfSelect>
         </label>
         <label class="bulk-actions-field bulk-actions-field--compact">
-          <span class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-game') }}</span>
-          <select v-model="gameFilter" class="bulk-actions-field__control">
-            <option value="">{{ $t('bulk-action-inventory-filter-game-all') }}</option>
-            <option v-for="game in gameOptions" :key="game.value" :value="game.value">{{ game.label }}</option>
-          </select>
+          <span id="bulk-inv-filter-game" class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-game') }}</span>
+          <AsfSelect
+            v-model="gameFilter"
+            compact
+            searchable
+            :options="gameFilterOptions"
+            :placeholder="$t('bulk-action-inventory-filter-game-all')"
+            :searchPlaceholder="$t('bulk-action-inventory-filter-game-search')"
+            ariaLabelledby="bulk-inv-filter-game"
+          ></AsfSelect>
         </label>
         <label class="bulk-actions-field bulk-actions-field--compact">
-          <span class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-status') }}</span>
-          <select v-model="statusFilter" class="bulk-actions-field__control">
-            <option value="tradable">{{ $t('bot-social-inventory-tradable') }}</option>
-            <option value="all">{{ $t('bot-social-inventory-filter-status-all') }}</option>
-            <option value="marketable">{{ $t('bot-social-inventory-marketable') }}</option>
-          </select>
+          <span id="bulk-inv-filter-status" class="bulk-actions-field__label">{{ $t('bulk-action-inventory-filter-status') }}</span>
+          <AsfSelect
+            v-model="statusFilter"
+            compact
+            :options="statusFilterOptions"
+            ariaLabelledby="bulk-inv-filter-status"
+          ></AsfSelect>
         </label>
       </div>
 
@@ -76,6 +88,7 @@
           >
             {{ $t('bulk-action-inventory-select-all') }}
           </button>
+          <span class="bulk-actions__inv-select-hint">{{ $t('bulk-action-inventory-select-filtered-hint') }}</span>
           <button
             type="button"
             class="bulk-actions-bots__chip"
@@ -138,24 +151,27 @@
           type="button"
           class="button button--confirm bulk-actions-setup-bar__cta"
           :disabled="!canSubmit || busy || jobBlocked"
-          @click="openConfirm = true"
+          @click="openReview"
         >
-          {{ $t('bulk-actions-run') }}
-          <FontAwesomeIcon icon="play" aria-hidden="true"></FontAwesomeIcon>
+          {{ $t('bulk-action-inventory-review') }}
         </button>
       </div>
     </footer>
 
-    <BulkConfirmDialog
-      :open="openConfirm"
-      :title="$t('bulk-actions-confirm-title')"
-      :lead="$t('bulk-actions-confirm-lead')"
-      :lines="confirmLines"
-      :warning="$t('bulk-actions-confirm-warning-paced')"
-      :confirmLabel="$t('bulk-actions-run')"
-      @cancel="openConfirm = false"
-      @confirm="onConfirm"
-    ></BulkConfirmDialog>
+    <BulkInventoryReviewDialog
+      :open="reviewOpen"
+      :snapshot="reviewSnapshot"
+      :destinationBot="destinationModel"
+      :sourceBotModels="sourceBotModels"
+      :mode="messageMode"
+      :customMessage="customMessage"
+      :refreshing="loading"
+      @update:mode="messageMode = $event"
+      @update:customMessage="customMessage = $event"
+      @cancel="closeReview"
+      @back="closeReview"
+      @confirm="onReviewConfirm"
+    ></BulkInventoryReviewDialog>
 
     <BulkProgressModal
       :open="progressOpen"
@@ -164,8 +180,8 @@
       :total="runner.total"
       :label="runner.label"
       :results="runner.results"
-      :summary-target="destinationBot"
-      :bots-total="selectedSourceBots.length"
+      :summaryTarget="destinationBot"
+      :botsTotal="progressSourceCount"
       :paced="true"
       @cancel="onBulkProgressCancel"
       @close="onBulkProgressClose"
@@ -176,33 +192,37 @@
 <script>
   import { isPluginMissingError, transferInventory } from '../../../bot-social/api/bot-social';
   import { loadInventory } from '../../../bot-social/cache/bot-social-queries';
+  import { STEAM_APP_ID, STEAM_COMMUNITY_CONTEXT_ID } from '../../../bot-social/constants/steam-inventory';
   import { INVENTORY_FILTERS } from '../../../bot-social/utils/inventory';
   import {
     filterInventoryItems, gameKey, NO_GAME_ID, paginateItems,
   } from '../../../bot-social/utils/filter-inventory';
-  import { createBulkRunner, groupInventoryTransferBatches } from '../../composables/use-bulk-runner';
+  import { createBulkRunner } from '../../composables/use-bulk-runner';
   import { pacingMsForApi } from '../../constants/bulk-pacing';
   import bulkJobLifecycle from '../../mixins/bulk-job-lifecycle';
   import { writeDestinationBotName } from '../../utils/action-session';
   import { checkpointBulkJob, finishBulkJob } from '../../utils/bulk-run';
+  import {
+    freezeInventoryTransferSnapshot,
+    snapshotToJobParams,
+  } from '../../utils/inventory-transfer-snapshot';
   import { summarizeMutationResults } from '../../utils/result-outcomes';
-  import BulkConfirmDialog from '../confirm-dialog.vue';
+  import { validateTradeMessage } from '../../utils/trade-message';
+  import { interpretTransferError, interpretTransferResponse } from '../../utils/transfer-result';
+  import BulkInventoryReviewDialog from '../inventory-review-dialog.vue';
   import BulkJobBanner from '../job-banner.vue';
   import BulkProgressModal from '../progress-modal.vue';
 
   const PAGE_SIZE = 40;
   const LOAD_CONCURRENCY = 3;
 
-  function pickFlag(entry, pascal, camel) {
-    if (!entry || typeof entry !== 'object') return undefined;
-    if (Object.prototype.hasOwnProperty.call(entry, pascal)) return entry[pascal];
-    if (Object.prototype.hasOwnProperty.call(entry, camel)) return entry[camel];
-    return undefined;
+  function emptySnapshot() {
+    return freezeInventoryTransferSnapshot({ items: [], destinationBot: '' });
   }
 
   export default {
     name: 'BulkInventoryTransferAction',
-    components: { BulkConfirmDialog, BulkJobBanner, BulkProgressModal },
+    components: { BulkInventoryReviewDialog, BulkJobBanner, BulkProgressModal },
     mixins: [bulkJobLifecycle],
     props: {
       action: { type: Object, required: true },
@@ -221,13 +241,26 @@
         page: 1,
         loading: false,
         loadError: '',
-        openConfirm: false,
+        reviewOpen: false,
+        reviewSnapshot: emptySnapshot(),
+        messageMode: 'default',
+        customMessage: '',
         runner: createBulkRunner(),
         kindOptions: INVENTORY_FILTERS.filter(k => k !== 'all'),
       };
     },
     computed: {
       title() { return this.$t(this.action.titleKey); },
+      farmBots() {
+        return this.$store.getters['bots/bots'] || [];
+      },
+      destinationModel() {
+        return this.farmBots.find(bot => bot.name === this.destinationBot) || null;
+      },
+      sourceBotModels() {
+        const names = new Set(this.reviewSnapshot.sourceBots || []);
+        return this.farmBots.filter(bot => names.has(bot.name));
+      },
       botNamesWithItems() {
         return [...new Set(this.allItems.map(i => i.botName))].sort();
       },
@@ -237,12 +270,39 @@
           const key = gameKey(item);
           if (key === NO_GAME_ID) return;
           if (!map.has(key)) {
-            map.set(key, item.gameName || key);
+            const name = item.gameName || key;
+            const appId = item.gameAppId ? ` (${item.gameAppId})` : '';
+            map.set(key, `${name}${appId}`);
           }
         });
         return [...map.entries()]
           .map(([value, label]) => ({ value, label }))
           .sort((a, b) => a.label.localeCompare(b.label));
+      },
+      botFilterOptions() {
+        return [
+          { value: '', label: this.$t('bulk-action-inventory-filter-bot-all') },
+          ...this.botNamesWithItems.map(name => ({ value: name, label: name })),
+        ];
+      },
+      kindFilterOptions() {
+        return [
+          { value: 'all', label: this.$t('bot-social-inventory-filter-all') },
+          ...this.kindOptions.map(kind => ({ value: kind, label: this.kindLabel(kind) })),
+        ];
+      },
+      gameFilterOptions() {
+        return [
+          { value: '', label: this.$t('bulk-action-inventory-filter-game-all') },
+          ...this.gameOptions,
+        ];
+      },
+      statusFilterOptions() {
+        return [
+          { value: 'tradable', label: this.$t('bot-social-inventory-tradable') },
+          { value: 'all', label: this.$t('bot-social-inventory-filter-status-all') },
+          { value: 'marketable', label: this.$t('bot-social-inventory-marketable') },
+        ];
       },
       filteredItems() {
         let list = this.allItems;
@@ -280,18 +340,28 @@
         return this.selectedItems.length > 0
           && Boolean(this.destinationBot)
           && !this.selectedSourceBots.includes(this.destinationBot)
+          && !this.hasSameAccountSelection
+          && !this.loading
           && !this.jobBlocked;
       },
-      confirmLines() {
-        return [
-          this.$t('bulk-action-inventory-confirm-items', { n: this.selectedItems.length }),
-          this.$t('bulk-action-inventory-confirm-sources', { n: this.selectedSourceBots.length }),
-          this.$t('bulk-action-inventory-confirm-destination', { bot: this.destinationBot }),
-          this.$t('bulk-actions-confirm-paced'),
-        ];
+      hasSameAccountSelection() {
+        const destId = String(this.destinationModel?.steamid || '');
+        if (!destId) return false;
+        return this.selectedSourceBots.some(name => {
+          const bot = this.farmBots.find(entry => entry.name === name);
+          return bot && String(bot.steamid || '') === destId;
+        });
+      },
+      progressSourceCount() {
+        return this.reviewSnapshot.sourceBots.length || this.selectedSourceBots.length;
       },
     },
     watch: {
+      query() { this.page = 1; },
+      botFilter() { this.page = 1; },
+      kindFilter() { this.page = 1; },
+      gameFilter() { this.page = 1; },
+      statusFilter() { this.page = 1; },
       filteredItems() {
         if (this.page > this.totalPages) this.page = this.totalPages;
       },
@@ -328,6 +398,12 @@
       clearSelection() {
         this.selectedKeys = {};
       },
+      currentAvailableItems() {
+        const available = new Map(this.allItems.map(item => [this.itemKey(item), item]));
+        return this.selectedItems
+          .map(item => available.get(this.itemKey(item)))
+          .filter(item => item && item.tradable);
+      },
       async loadAll(force) {
         if (!this.bots.length) {
           this.allItems = [];
@@ -344,7 +420,12 @@
               try {
                 const result = await loadInventory(botName, { force });
                 const items = (result && result.data) || [];
-                return items.map(item => ({ ...item, botName }));
+                return items.map(item => ({
+                  ...item,
+                  botName,
+                  appId: STEAM_APP_ID,
+                  contextId: STEAM_COMMUNITY_CONTEXT_ID,
+                }));
               } catch (err) {
                 if (isPluginMissingError(err)) {
                   this.$emit('plugin-missing');
@@ -362,32 +443,97 @@
           this.loading = false;
         }
       },
-      async onConfirm() {
-        this.openConfirm = false;
-        const batches = groupInventoryTransferBatches(this.selectedItems);
-        if (!batches.length) return;
-        const target = this.destinationBot;
-        writeDestinationBotName(this.action.slug, target);
+      openReview() {
+        if (!this.canSubmit || this.loading) return;
+        const snapshot = freezeInventoryTransferSnapshot({
+          items: this.currentAvailableItems(),
+          destinationBot: this.destinationBot,
+          destinationSteamId: this.destinationModel?.steamid,
+          bots: this.farmBots,
+          messageMode: this.messageMode,
+          customMessage: this.customMessage,
+        });
+        if (!snapshot.itemCount) return;
+        this.reviewSnapshot = snapshot;
+        this.reviewOpen = true;
+      },
+      closeReview() {
+        this.reviewOpen = false;
+      },
+      onReviewConfirm(validation) {
+        if (this.loading) return;
+        const checked = validation || validateTradeMessage({
+          mode: this.messageMode,
+          customMessage: this.customMessage,
+          targetBotName: this.destinationBot,
+          version: this.$store.getters['asf/version'],
+        });
+        if (!checked.ok) return;
+
+        const snapshot = freezeInventoryTransferSnapshot({
+          items: this.reviewSnapshot.items,
+          destinationBot: this.reviewSnapshot.destinationBot,
+          destinationSteamId: this.reviewSnapshot.destinationSteamId,
+          bots: this.farmBots,
+          messageMode: checked.mode,
+          customMessage: checked.customMessage,
+          sendMessage: checked.sendMessage,
+          effectiveMessage: checked.effectiveMessage,
+        });
+        if (!snapshot.itemCount) return;
+
+        this.reviewOpen = false;
+        this.reviewSnapshot = snapshot;
+        const params = snapshotToJobParams(snapshot);
+        writeDestinationBotName(this.action.slug, snapshot.destinationBot);
         const job = this.beginBulkJob({
           api: 'inventoryTransfer',
-          params: {
-            destinationBot: target,
-            batches,
-          },
-          botNames: batches.map(batch => batch.sourceBotName),
-          summaryTarget: target,
+          params,
+          botNames: snapshot.batches.map(batch => batch.sourceBotName),
+          summaryTarget: snapshot.destinationBot,
         });
         if (!job) return;
-        await this.continueBulkJob(job);
+        this.continueBulkJob(job);
       },
       applyJobParams(job) {
         if (job.params?.destinationBot) {
           writeDestinationBotName(this.action.slug, job.params.destinationBot);
         }
+        if (job.params?.messageMode === 'custom') {
+          this.messageMode = 'custom';
+          this.customMessage = String(job.params.message || '');
+        }
+      },
+      formatTransferResult(row) {
+        const parts = [];
+        if (row.outcome === 'ok') {
+          parts.push(this.$t('bulk-action-inventory-offer-sent'));
+          parts.push(this.$t('bulk-action-inventory-pending-acceptance'));
+        } else if (row.outcome === 'partial') {
+          parts.push(this.$t('bulk-action-inventory-partial'));
+          parts.push(this.$t('bulk-action-inventory-pending-acceptance'));
+        } else if (row.outcome === 'rate-limited') {
+          parts.push(this.$t('bot-social-rate-limited'));
+        } else if (row.unconfirmed) {
+          parts.push(this.$t('bulk-action-inventory-unconfirmed'));
+        }
+        if (row.requested || row.transferred || row.skippedCount) {
+          parts.push(this.$t('bulk-action-inventory-result-counts', {
+            transferred: row.transferred || 0,
+            requested: row.requested || 0,
+            skipped: row.skippedCount || 0,
+          }));
+        }
+        if (row.message) parts.push(row.message);
+        return {
+          ...row,
+          message: parts.filter(Boolean).join(' · '),
+        };
       },
       async continueBulkJob(job) {
         const batches = Array.isArray(job.params?.batches) ? job.params.batches : [];
         const target = String(job.params?.destinationBot || this.destinationBot || '').trim();
+        const message = job.params?.message ? String(job.params.message) : undefined;
         const start = Math.min(Math.max(0, job.nextIndex || 0), batches.length);
         const remaining = batches.slice(start);
         this.busy = true;
@@ -399,19 +545,21 @@
             run: async () => {
               try {
                 const payload = await transferInventory(batch.sourceBotName, {
-                  assetIds: batch.assetIds,
+                  assetIds: (batch.assetIds || []).map(id => String(id)),
                   targetBotName: target,
+                  appId: batch.appId,
+                  contextId: batch.contextId,
+                  message,
                 });
-                const entry = (payload && payload[batch.sourceBotName]) || payload;
-                const success = pickFlag(entry, 'Success', 'success');
-                const message = pickFlag(entry, 'Message', 'message');
-                return {
-                  botName: batch.sourceBotName,
-                  ok: success !== false,
-                  message: String(message || ''),
-                };
+                return this.formatTransferResult(interpretTransferResponse(payload, batch.sourceBotName, {
+                  requestedFallback: (batch.assetIds || []).length,
+                }));
               } catch (err) {
                 if (isPluginMissingError(err)) this.$emit('plugin-missing');
+                const interpreted = interpretTransferError(err, batch.sourceBotName);
+                if (interpreted.unconfirmed || interpreted.rateLimited) {
+                  return this.formatTransferResult(interpreted);
+                }
                 throw err;
               }
             },
@@ -423,10 +571,10 @@
               checkpointBulkJob(results, absoluteIndex + 1);
             },
           });
-          const cancelled = this.runner.cancelled;
+          const { cancelled } = this.runner;
           finishBulkJob(cancelled ? 'cancelled' : 'done', this.runner.results);
           const summary = summarizeMutationResults(this.runner.results);
-          this.completedOk = summary.ok > 0 || summary.skipped > 0;
+          this.completedOk = summary.ok > 0 || summary.skipped > 0 || summary.partial > 0;
         } finally {
           this.busy = false;
           this._bulkResuming = false;

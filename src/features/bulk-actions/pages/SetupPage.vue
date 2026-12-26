@@ -55,7 +55,7 @@
       <BulkJobBanner
         v-if="foreignJob"
         :job="foreignJob"
-        :show-resume="false"
+        :showResume="false"
       ></BulkJobBanner>
 
       <p v-if="!selectedBotModels.length" class="bulk-actions__empty">
@@ -85,7 +85,7 @@
             v-if="action.kind === 'inventory'"
             :action="action"
             :bots="selectedBotModels"
-            :destination-bot="destinationName"
+            :destinationBot="destinationName"
             @back="goSelectBots"
             @finished="onFinished"
             @plugin-missing="pluginMissing = true"

@@ -5,14 +5,15 @@
   "private": true,
   "packageManager": "pnpm@11.5.1",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "webpack serve --config webpack/config.js",
     "serve": "webpack serve --config webpack/config.js",
     "serve:ci": "webpack serve --config webpack/config.ci.js",
     "start": "webpack serve --config webpack/config.js",
-    "lint": "eslint src scripts webpack --fix",
+    "lint": "eslint src scripts webpack",
+    "lint:fix": "eslint src scripts webpack --fix",
     "build": "webpack --config webpack/config.prod.js",
     "build:analyze": "webpack --config webpack/config.analyze.js",
     "deploy": "webpack --config webpack/config.deploy.js"
@@ -39,21 +40,21 @@
     "vue-eslint-parser": "8.3.0",
     "vue-loader": "15.11.1",
     "vue-template-compiler": "2.7.16",
-    "webpack": "5.101.0",
+    "webpack": "5.104.1",
     "webpack-bundle-analyzer": "4.10.2",
     "webpack-cli": "6.0.1",
     "webpack-dev-server": "5.2.6",
-    "webpack-subresource-integrity": "5.1.0"
+    "webpack-subresource-integrity": "5.1.0",
+    "html-webpack-plugin": "5.6.8"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "6.7.2",
     "@fortawesome/free-brands-svg-icons": "6.7.2",
     "@fortawesome/free-solid-svg-icons": "6.7.2",
     "@fortawesome/vue-fontawesome": "2.0.10",
-    "axios": "1.19.0",
+    "axios": "1.22.0",
     "copy-to-clipboard": "4.0.2",
     "flat": "6.0.1",
-    "html-webpack-plugin": "5.6.8",
     "humanize-duration": "3.34.0",
     "linkify-html": "4.3.3",
     "linkifyjs": "4.3.3",

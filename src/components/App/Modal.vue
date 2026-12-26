@@ -7,9 +7,9 @@
         <div :key="modalTransitionKey" class="modal__body">
           <button
             v-if="showBackToBot"
+            v-tooltip="$t('modal-back-bot')"
             type="button"
             class="modal__back"
-            v-tooltip="$t('modal-back-bot')"
             :aria-label="$t('modal-back-bot')"
             @click="backToBot"
           >
@@ -18,9 +18,9 @@
           </button>
 
           <button
+            v-tooltip="$t('modal-close')"
             type="button"
             class="modal__close"
-            v-tooltip="$t('modal-close')"
             :aria-label="$t('modal-close')"
             @click="close"
           >
@@ -50,7 +50,7 @@
   const MODAL_DURATION_MS = 220;
 
   export default {
-    name: 'Modal',
+    name: 'AppModal',
     data() {
       return {
         MODAL_DURATION_MS,
@@ -178,7 +178,7 @@
   }
 
   .modal__background {
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(8, 12, 20, 0.62);
     bottom: 0;
     left: 0;
     position: fixed;
@@ -193,9 +193,10 @@
   }
 
   .modal__main {
-    background: var(--color-background-modal);
+    background: var(--h2-shell, var(--color-background-modal));
     border-radius: 0.75rem;
     box-shadow: 0 0 5px 0 var(--color-border);
+    color: var(--h2-ink, var(--color-text-dark));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -253,7 +254,7 @@
     appearance: none;
     background: transparent;
     border: 0;
-    color: var(--color-text-disabled);
+    color: var(--h2-muted-2, var(--color-text-secondary));
     cursor: pointer;
     font: inherit;
     line-height: 1;
@@ -374,7 +375,7 @@
   }
 
   .modal__arrow {
-    color: var(--color-text-disabled);
+    color: var(--h2-muted-2, var(--color-text-secondary));
     cursor: pointer;
     font-size: 1.5em;
     position: absolute;

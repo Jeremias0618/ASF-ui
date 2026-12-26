@@ -1,23 +1,7 @@
 import { get, post } from '../../../plugins/http';
+import { MAX_IDLE_GAMES, normalizeIdleAppIds } from '../../../utils/botActivity';
 
-/** Steam Network / ASF limit (ArchiHandler.MaxGamesPlayedConcurrently). */
-export const MAX_IDLE_GAMES = 32;
-
-/**
- * @param {unknown} value
- * @returns {number[]}
- */
-export function normalizeIdleAppIds(value) {
-  if (!Array.isArray(value)) return [];
-  const seen = new Set();
-  return value.reduce((ids, raw) => {
-    const id = Number(raw);
-    if (!Number.isInteger(id) || id <= 0 || seen.has(id)) return ids;
-    seen.add(id);
-    ids.push(id);
-    return ids;
-  }, []);
-}
+export { MAX_IDLE_GAMES, normalizeIdleAppIds };
 
 /**
  * @param {string} botName
