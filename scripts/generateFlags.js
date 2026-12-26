@@ -1,7 +1,13 @@
 const fs = require('fs');
+const path = require('path');
+
+const ROOT_DIR = path.join(__dirname, '..');
+const LOCALE_DIR = path.join(ROOT_DIR, 'src', 'i18n', 'locale');
+const GENERATED_DIR = path.join(ROOT_DIR, 'generated');
+const FLAGS_FILE = path.join(GENERATED_DIR, 'flags.js');
 
 module.exports = function generateFlags() {
-  const files = fs.readdirSync('./src/i18n/locale');
+  const files = fs.readdirSync(LOCALE_DIR);
 
   const countries = files
     .filter(fileName => fileName.endsWith('.json'))
@@ -14,5 +20,10 @@ module.exports = function generateFlags() {
     .map(country => `export { default as ${country} } from 'svg-country-flags/png100px/${country}.png';`)
     .join('\n');
 
-  fs.writeFileSync('./generated/flags.js', fileContent);
+  fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  fs.writeFileSync(FLAGS_FILE, fileContent);
 };
+
+if (require.main === module) {
+  module.exports();
+}

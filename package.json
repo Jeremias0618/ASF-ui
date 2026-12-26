@@ -12,8 +12,9 @@
     "serve": "webpack serve --config webpack/config.js",
     "serve:ci": "webpack serve --config webpack/config.ci.js",
     "start": "webpack serve --config webpack/config.js",
-    "lint": "eslint src scripts webpack",
-    "lint:fix": "eslint src scripts webpack --fix",
+    "generate:flags": "node scripts/generateFlags.js",
+    "lint": "pnpm run generate:flags && eslint src scripts webpack",
+    "lint:fix": "pnpm run generate:flags && eslint src scripts webpack --fix",
     "build": "webpack --config webpack/config.prod.js",
     "build:analyze": "webpack --config webpack/config.analyze.js",
     "deploy": "webpack --config webpack/config.deploy.js"
