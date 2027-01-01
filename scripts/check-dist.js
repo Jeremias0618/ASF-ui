@@ -84,4 +84,15 @@ if (leaked.length) {
   process.exit(1);
 }
 
-console.log(`dist OK: ${files.length} files, no source maps, private files, symlinks or local paths`);
+const bomSelectors = files.filter(file => {
+  if (!/\.js$/i.test(file)) return false;
+  const text = fs.readFileSync(file, 'utf8');
+  return /\\ufeff\./i.test(text) || text.includes('\ufeff.');
+});
+if (bomSelectors.length) {
+  console.error('Distribution CSS selectors are prefixed with a UTF-8 BOM:');
+  bomSelectors.forEach(file => console.error(`- ${path.relative(dist, file)}`));
+  process.exit(1);
+}
+
+console.log(`dist OK: ${files.length} files, no source maps, private files, symlinks, local paths or BOM-prefixed CSS selectors`);

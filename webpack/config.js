@@ -84,6 +84,10 @@ module.exports = {
               api: 'modern',
               // Upstream ASF-ui still uses @import / darken(); silence until a full @use migration.
               sassOptions: {
+                // Production CSS is injected into <style> tags. A leading UTF-8 BOM
+                // from Sass charset emission turns the first selector into an invalid
+                // rule, which drops `.main-container { padding: 1em }` in deploy builds.
+                charset: false,
                 silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'legacy-js-api'],
               },
             },
