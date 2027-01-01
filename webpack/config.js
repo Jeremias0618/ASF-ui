@@ -130,6 +130,8 @@ module.exports = {
     })),
     new HtmlWebpackPlugin({
       template: './src/index.html',
+      // Production HTML is minified later with html-minifier.
+      minify: false,
     }),
   ],
   watchOptions: {

@@ -1,5 +1,6 @@
 const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+const HtmlMinifyPlugin = require('./html-minify-plugin');
 const config = require('./config');
 
 delete config.devServer;
@@ -17,6 +18,8 @@ config.plugins.push(new CopyWebpackPlugin({
 config.plugins.push(new SubresourceIntegrityPlugin({
   hashFuncNames: ['sha256', 'sha384'],
 }));
+
+config.plugins.push(new HtmlMinifyPlugin());
 
 config.performance = {
   maxEntrypointSize: 500000,

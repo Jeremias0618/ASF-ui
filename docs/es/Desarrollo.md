@@ -4,7 +4,7 @@
 
 Los scripts de `scripts/` son **solo para Windows** (Windows PowerShell 5.1 o PowerShell 7 en Windows). Ejecutan en segundo plano un ArchiSteamFarm oficial aislado (versión `ASFTargetVersion` del repositorio hermano `ASF-Plugin`) con ASFBotSocial, y encima el servidor de desarrollo de webpack con recarga en caliente.
 
-Requisitos: Node.js 20.19+, pnpm (`corepack enable`), SDK de .NET (para compilar el plugin). En Linux y macOS se puede usar `pnpm run dev` contra una instancia de ASF iniciada por separado. Usa `pnpm run lint` para verificar ESLint y `pnpm run lint:fix` solo cuando se quiera una corrección automática intencional.
+Requisitos: Node.js 22.13+, pnpm (`corepack enable`), SDK de .NET (para compilar el plugin). En Linux y macOS se puede usar `pnpm run dev` contra una instancia de ASF iniciada por separado. Usa `pnpm run lint` para verificar ESLint y `pnpm run lint:fix` solo cuando se quiera una corrección automática intencional.
 
 ```powershell
 .\scripts\Start-Dev.ps1          # backend + frontend (idempotente)
@@ -40,3 +40,5 @@ node scripts/check-dist.js
 ```
 
 `pnpm run deploy` es la compilación de producción de la UI que usan los releases. Consulta [Compilación y distribución](Compilacion-y-distribucion.md).
+
+`pnpm-workspace.yaml` incluye `html-minifier@5.8.6` en `minimumReleaseAgeExclude` porque ese minificador corregido se publicó dentro de la ventana predeterminada de un día de `minimumReleaseAge` de pnpm. La excepción se limita a esa versión exacta para poder instalar el parche de seguridad de inmediato, mientras el resto de paquetes sigue teniendo que cumplir el requisito de antigüedad.
