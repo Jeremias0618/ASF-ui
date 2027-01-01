@@ -18,6 +18,12 @@
   <a href="https://github.com/Jeremias0618/ASF-ui/releases"><img src="https://img.shields.io/github/downloads/Jeremias0618/ASF-ui/total?style=flat&label=downloads" alt="GitHub Releases downloads" /></a>
 </p>
 
+<p align="center">
+  <a href="https://hits.sh/github.com/Jeremias0618/ASF-ui/">
+    <img src="https://hits.sh/github.com/Jeremias0618/ASF-ui.svg?style=flat-square&label=visitors&color=0e75b6" alt="Repository visitors" />
+  </a>
+</p>
+
 > [!IMPORTANT]
 > This is **not** the official [JustArchiNET/ASF-ui](https://github.com/JustArchiNET/ASF-ui) project. License is Apache-2.0 from upstream. Support is the fork maintainer’s responsibility.
 
